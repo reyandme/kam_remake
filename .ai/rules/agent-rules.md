@@ -17,7 +17,7 @@ These rules define how AI coding agents should behave when working on this proje
 1. **Analyze:** Read the relevant source files to understand the current implementation.
 2. **Plan:** Outline the changes needed and identify potential side effects.
 3. **Implement:** Make precise, targeted changes following project conventions.
-4. **Verify:** Ensure the code compiles mentally (check types, method signatures, etc.).
+4. **Verify:** Ensure the code compiles mentally (check types, method signatures, etc.). If an actual compile helps, run only the Debug build from `.ai/rules/build.md` - never the release/installer pipeline.
 
 ## When Adding New Features
 

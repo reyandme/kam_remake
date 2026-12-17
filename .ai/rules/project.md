@@ -64,3 +64,4 @@ This document (`project.md`) serves as the root reference for the project. All o
 - Coding rules (Language syntax, memory management, and Delphi-specific patterns) are in `.ai/rules/coding-rules.md`.
 - Coding style guides (Stylistic preferences) are in `.ai/rules/styleguide.md`.
 - Agent operational guidelines are described in `.ai/rules/agent-rules.md`.
+- How to compile a Debug exe to verify code changes is described in `.ai/rules/build.md`.
