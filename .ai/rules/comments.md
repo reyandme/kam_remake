@@ -12,6 +12,7 @@ Comments should not repeat what the code says. If a method is named `GetNewUID`,
 - **Trade-off Transparent:** When a decision is made for a specific reason (e.g., convenience or legacy support), acknowledge the trade-off or the "cost" of that decision (e.g., "Note that generally Strings are faster than AnsiStrings").
 - **Empirical:** When possible, back up performance-related decisions with data (e.g., "NoCompression - 11ms, Fast - 66ms").
 - Use American English in comments.
+- Missing apostrophes in contractions are acceptable (e.g. "dont", "wont", "cant"). Those are considered as very minor spelling errors.
 
 ## What to Comment
 

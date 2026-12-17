@@ -1,5 +1,7 @@
 # Style & Formatting
 
+Naming, formatting, and stylistic conventions
+
 ## Naming Conventions
 
 - Use PascalCase for method names (e.g. `GetCount`, `Render`, `UpdateState`, `LoadFromFile`).
@@ -11,8 +13,8 @@
 - All non-library enum type, class and record names must have prefix `TKM`.
 - Constants must be UPPER_CASE (e.g. `MAX_HANDS`, `PI`).
 - Do not use abbreviations unless universally understood (`id`, `url`, `html` allowed).
-- Enum values use PascalCase with 2-letter prefix:
-  - Example: `TKMAlignText = (atLeft, atCenter, atRight)`
+- Enum values use PascalCase with 2-3 letter prefix:
+  - Example: `TKMAlignText = (atLeft, atCenter, atRight)`. `TKMHandAlignment = (halNone, halStory)`.
 - Reserve first enum value for undefined state:
   - Example: `osUndefined`
 - Boolean variables must read as predicates (`isValid`, `hasAccess`, `canExecute`).

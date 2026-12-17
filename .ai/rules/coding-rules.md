@@ -1,5 +1,7 @@
 # Project Coding Standards
 
+Delphi-specific programming rules and implementation patterns
+
 ## General Rules (how we prefer to write new code)
 
 - Always generate valid modern Delphi/Object Pascal syntax. Code must compile in Delphi 11+ and Lazarus/FPC.
@@ -15,6 +17,7 @@
 - Rely more on composition rather than deep inheritance chains.
 - Ensure all methods have clear, concise logic.
 - Use descriptive names to improve readability of variables, classes, records and arguments.
+- Use common utilities (`KM_Math.Lerp`, `System.Math.IfThen`, etc.) instead of manual expressions.
 - Never use C-style syntax.
 - Do not review or edit third-party code unless specifically asked to do so.
 - Avoid using class helpers and record helpers, they reduce clarity of the code.
@@ -28,6 +31,7 @@
 - Division in Delphi is always performed in floating point and result is promoted to floating point. (e.g. `5 / 2` automatically produces `2.5`).
 - Instance methods work fine on `nil` as long as they don't dereference `Self`. `if Self = nil then Exit;` is a perfectly fine guard to prevent entering into nil instances.
 - Accessing an array of arrays DOES NOT require separate brackets `[][]`. A comma-separated list `[,]` is a valid syntax.
+- Boolean operators DO short-circuit evaluation.
 
 ## Delphi project rules
 
@@ -42,6 +46,7 @@
 ## Error handling
 
 - Prefer to use `try..finally` for memory management, but it is not critical. Sometimes simpler and shorter code is okay.
+- Memory leaks on exception are low priority: exceptions almost always crash the app, so leaked objects are irrelevant in practice.
 - Use `try..except` for error handling.
 - `FreeAndNil` objects after their lifetime end, especially long-living ones.
 - Never swallow exceptions silently, unless it is harmless (e.g. when doing retries in I/O operations).
@@ -71,3 +76,7 @@
   4. Common project units (E.g. `KM_CommonTypes`, `KM_Defaults`, `KM_Colors`).
   5. Common controls units used in game UI (E.g. `KM_Controls`, `KM_ControlsMemo`).
   6. Remaining game-specific units.
+
+## Uses clause formatting in project file (.dpr)
+
+- Strictly one unit per line.

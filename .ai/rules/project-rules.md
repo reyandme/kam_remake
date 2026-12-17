@@ -19,6 +19,11 @@ Non-gameplay code includes only presentation or tooling code that cannot affect 
 
 When unsure, treat code as gameplay simulation code.
 
+## Rendering and presentation
+
+- Render code only executes for objects within the camera frustum and at variable frame rates. Any per-frame render state (animation phases, etc.) will have time gaps and variable dt when objects are off-screen. Design accordingly (e.g. ease factors that saturate, or dt caps).
+- Render is always a consumer of game state and must NEVER affect game state. Render execution depends on frustum, frame rate, render settings, and may not run at all in headless mode. Keep render-local state in render classes, not in gameplay entities.
+
 ### Deterministic rules
 
 - Gameplay simulation logic must remain deterministic.

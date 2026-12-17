@@ -1,5 +1,7 @@
 # Project Layout
 
+What is there in the project suite and where is it located.
+
 ## Repository Layout
 
 - Main game source code is in the `.\src\` and subfolders.
