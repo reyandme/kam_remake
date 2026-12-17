@@ -58,7 +58,7 @@
 		<PropertyGroup Condition="'$(Base_Win32)'!=''">
 			<DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
 			<VerInfo_Locale>1033</VerInfo_Locale>
-			<DCC_UsePackage>bindcompvcl;vclie;vcltouch;websnap;vcldbx;vclribbon;VclSmp;vcl;TeeDB;IndyCore;IndySystem;inetdbbde;FmxTeeUI;Tee;dsnapcon;CodeSiteExpressPkg;vclx;svnui;webdsnap;svn;vclimg;fmi;IndyProtocols;Krom;bdertl;vclactnband;FMXTee;TeeUI;vcldb;vcldsnap;$(DCC_UsePackage)</DCC_UsePackage>
+			<DCC_UsePackage>bindcompvcl;vclie;vcltouch;websnap;vcldbx;vclribbon;VclSmp;vcl;TeeDB;IndyCore;IndySystem;inetdbbde;FmxTeeUI;Tee;dsnapcon;CodeSiteExpressPkg;vclx;svnui;webdsnap;svn;vclimg;fmi;IndyProtocols;bdertl;vclactnband;FMXTee;TeeUI;vcldb;vcldsnap;$(DCC_UsePackage)</DCC_UsePackage>
 			<VerInfo_Keys>CompanyName=;FileDescription=;FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductName=;ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
 		</PropertyGroup>
 		<PropertyGroup Condition="'$(Cfg_1)'!=''">

@@ -66,7 +66,7 @@
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
         <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
-        <DCC_UsePackage>bindcompvcl;vclie;vcltouch;websnap;vcldbx;vclribbon;VclSmp;vcl;TeeDB;IndyCore;IndySystem;inetdbbde;FmxTeeUI;Tee;dsnapcon;CodeSiteExpressPkg;vclx;svnui;webdsnap;svn;vclimg;fmi;IndyProtocols;Krom;bdertl;vclactnband;FMXTee;TeeUI;vcldb;vcldsnap;$(DCC_UsePackage)</DCC_UsePackage>
+        <DCC_UsePackage>bindcompvcl;vclie;vcltouch;websnap;vcldbx;vclribbon;VclSmp;vcl;TeeDB;IndyCore;IndySystem;inetdbbde;FmxTeeUI;Tee;dsnapcon;CodeSiteExpressPkg;vclx;svnui;webdsnap;svn;vclimg;fmi;IndyProtocols;bdertl;vclactnband;FMXTee;TeeUI;vcldb;vcldsnap;$(DCC_UsePackage)</DCC_UsePackage>
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>1033</VerInfo_Locale>

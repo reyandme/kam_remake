@@ -55,7 +55,7 @@
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
         <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
-        <DCC_UsePackage>vcldbx;frx16;TeeDB;vclib;inetdbbde;DBXOdbcDriver;Tee;svnui;ibxpress;DBXSybaseASEDriver;vclimg;Krom;fmi;intrawebdb_120_160;fs16;vclactnband;vcldb;FMXTee;vcldsnap;bindcompvcl;TeeUI;vclie;vcltouch;Intraweb_120_160;DBXDb2Driver;websnap;vclribbon;VclSmp;fsDB16;frxe16;vcl;DataSnapConnectors;CloudService;DBXMSSQLDriver;CodeSiteExpressPkg;dsnapcon;FmxTeeUI;vclx;webdsnap;svn;bdertl;VirtualTreesR;adortl;$(DCC_UsePackage)</DCC_UsePackage>
+        <DCC_UsePackage>vcldbx;frx16;TeeDB;vclib;inetdbbde;DBXOdbcDriver;Tee;svnui;ibxpress;DBXSybaseASEDriver;vclimg;fmi;intrawebdb_120_160;fs16;vclactnband;vcldb;FMXTee;vcldsnap;bindcompvcl;TeeUI;vclie;vcltouch;Intraweb_120_160;DBXDb2Driver;websnap;vclribbon;VclSmp;fsDB16;frxe16;vcl;DataSnapConnectors;CloudService;DBXMSSQLDriver;CodeSiteExpressPkg;dsnapcon;FmxTeeUI;vclx;webdsnap;svn;bdertl;VirtualTreesR;adortl;$(DCC_UsePackage)</DCC_UsePackage>
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
         <UWP_DelphiLogo44>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_44.png</UWP_DelphiLogo44>
