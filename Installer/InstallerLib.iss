@@ -1,4 +1,4 @@
-; Knights and Merchants: Remake
+; KaM Remake
 ; Installer Script
 #define MyAppName 'KaM Remake Beta'
 ;#define MyAppFullName 'KaM Remake Beta rXXXXX'

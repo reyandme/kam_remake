@@ -2,7 +2,7 @@
 
 ## Project Concept
 
-- Project name is "KaM Remake" (Knights and Merchants Remake).
+- Project name is "KaM Remake".
 - This is a remake/mod of the original "Knights and Merchants: The Shattered Kingdom" strategy game.
 - Main goal is to keep the original game spirit.
 - The Remake uses a custom, open-source engine written from scratch but relies on original KaM resource files.
