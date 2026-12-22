@@ -1714,9 +1714,11 @@ begin
   if gGameParams.IsNormalGame then // Don't play Victory / Defeat videos for specs
   begin
     case aMsg of
-      grWin:              gVideoPlayer.AddMissionVideo(gGameParams.MissionFileRel, 'Victory');
-      grDefeat, grCancel: gVideoPlayer.AddMissionVideo(gGameParams.MissionFileRel, 'Defeat');
+      grWin:    gVideoPlayer.AddMissionVideo(gGameParams.MissionFileRel, 'Victory');
+      grDefeat,
+      grCancel: gVideoPlayer.AddMissionVideo(gGameParams.MissionFileRel, 'Defeat');
     end;
+
     gVideoPlayer.Play;
   end;
 
@@ -1724,28 +1726,30 @@ begin
     grWin,
     grDefeat,
     grCancel,
-    grReplayEnd:     begin
+    grReplayEnd:      begin
                         gGameApp.PrepageStopGame(gGame.GameResult);
                         showStats := True;
                         reinitStatsLastTime := True;
                       end;
-    grGameContinues: showStats := True;
+    grGameContinues:  showStats := True;
     grError,
     grDisconnect,
     grSilent,
-    grMapEdEnd:  StopGame;
+    grMapEdEnd:       StopGame;
   end;
 
   if showStats then
   begin
     if (gGameParams.Mode in [gmMulti, gmMultiSpectate, gmReplayMulti]) or MP_RESULTS_IN_SP then
       fGuiGameResultsMP.Show(aMsg)
-    else begin
+    else
+    begin
       if reinitStatsLastTime then
       begin
         fGuiGameResultsMP.Show(aMsg, True); //Show and hide MP results, so they will be synced with SP results page
         fGuiGameResultsMP.Hide;
       end;
+
       fGuiGameResultsSP.Show(aMsg, reinitStatsLastTime);
     end;
   end;
