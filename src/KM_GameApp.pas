@@ -76,7 +76,7 @@ type
     destructor Destroy; override;
     procedure AfterConstruction(aReturnToOptions: Boolean); reintroduce;
 
-    procedure PrepageStopGame(aMsg: TKMGameResultMsg);
+    procedure PrepareStopGame(aMsg: TKMGameResultMsg);
     procedure StopGame(aMsg: TKMGameResultMsg; const aTextMsg: UnicodeString = '');
     procedure AnnounceReturnToLobby;
     procedure PrepareReturnToLobby(aTimestamp: TDateTime);
@@ -574,7 +574,7 @@ begin
 end;
 
 
-procedure TKMGameApp.PrepageStopGame(aMsg: TKMGameResultMsg);
+procedure TKMGameApp.PrepareStopGame(aMsg: TKMGameResultMsg);
 var
   lastSentCmdsTick: Integer;
 begin
@@ -648,7 +648,7 @@ procedure TKMGameApp.StopGame(aMsg: TKMGameResultMsg; const aTextMsg: UnicodeStr
 begin
   if gGame = nil then Exit;
 
-  PrepageStopGame(aMsg);
+  PrepareStopGame(aMsg);
 
   case aMsg of
     grWin,

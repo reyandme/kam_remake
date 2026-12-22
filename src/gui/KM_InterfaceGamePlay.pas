@@ -1727,7 +1727,7 @@ begin
     grDefeat,
     grCancel,
     grReplayEnd:      begin
-                        gGameApp.PrepageStopGame(gGame.GameResult);
+                        gGameApp.PrepareStopGame(gGame.GameResult);
                         showStats := True;
                         reinitStatsLastTime := True;
                       end;
