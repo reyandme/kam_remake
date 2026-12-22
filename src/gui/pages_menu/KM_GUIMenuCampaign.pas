@@ -202,11 +202,11 @@ end;
 procedure TKMMenuCampaign.UpdateDifficultyLevel;
 var
   I: Integer;
-  MD, prevDifficulty, defaultDifficulty: TKMMissionDifficulty;
+  MD: TKMMissionDifficulty;
   availableDifficultyLevels: TKMMissionDifficultySet;
 begin
   //Difficulty levels
-  prevDifficulty := mdNone;
+  var prevDifficulty := mdNone;
   if fCampaign.Spec.MapsInfo[fMapIndex].TxtInfo.HasDifficultyLevels then
   begin
     availableDifficultyLevels := fCampaign.Spec.MapsInfo[fMapIndex].TxtInfo.DifficultyLevels;
@@ -217,14 +217,13 @@ begin
     DropBox_Difficulty.Clear;
     I := 0;
 
-    //Set BestCompleteDifficulty as default
+    // Set BestCompleteDifficulty as default
+    var defaultDifficulty := mdNormal;
     if fCampaign.SavedData.MapsProgressData[fMapIndex].Completed then
       defaultDifficulty := fCampaign.SavedData.MapsProgressData[fMapIndex].BestCompletedDifficulty
     else
     if prevDifficulty <> mdNone then
-      defaultDifficulty := prevDifficulty
-    else
-      defaultDifficulty := mdNormal;
+      defaultDifficulty := prevDifficulty;
 
     for MD in availableDifficultyLevels do
     begin
@@ -235,7 +234,7 @@ begin
       Inc(I);
     end;
 
-    //Show DropList Up to fit 1024 height screen
+    // Show DropList up to fit 1024 height screen
     DropBox_Difficulty.DropUp := DropBox_Difficulty.Count > 3;
 
     if not DropBox_Difficulty.IsSelected then
