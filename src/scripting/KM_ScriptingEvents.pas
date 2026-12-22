@@ -326,13 +326,11 @@ end;
 procedure TKMScriptEvents.AddConsoleCommand(const aCmdName, aProcName: AnsiString);
 begin
   Assert((Trim(aCmdName) <> '') and (Trim(aProcName) <> ''),
-         Format('Console command name and procedure name should be specified: [CmdName = %s] [ProcName = [', [aCmdName, aProcName]));
+    Format('Console command name and procedure name should be specified: [CmdName = "%s"] [ProcName = "%s"]', [aCmdName, aProcName]));
 
   if fConsoleCommands.ContainsKey(AnsiString(LowerCase(aCmdName))) then
   begin
-    fOnScriptError(sePreprocessorError,
-                   Format('Duplicate command declaration: [%s] , command procedure: [%s]',
-                   [aCmdName, aProcName]));
+    fOnScriptError(sePreprocessorError, Format('Duplicate console command declaration: [CmdName = "%s"] [ProcName = "%s"]', [aCmdName, aProcName]));
     Exit;
   end;
 
