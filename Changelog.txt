@@ -22,6 +22,7 @@ KaM Remake Beta r_____ []
 + Fixed minor flaw in multiplayer latency estimation
 + Fixed crash when toggling fullscreen after opening Multiplayer Lobby or Map Editor menus
 + Improved script sounds handling in single-player
++ Fixed readme styles
 
 
 KaM Remake Beta r16397 [2026.09.19]

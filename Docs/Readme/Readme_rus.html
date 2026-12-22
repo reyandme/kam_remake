@@ -1,175 +1,28 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Начало работы с KaM Remake</title>
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
-    html {
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      border: none;
-      border-top: 1px solid #1a1a1a;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">body {font-family: Segoe UI, serif;font-size: 16px;margin: auto;max-width: 45em;background: #fdfbf5;}a {color: #4b4b4b;}a:hover {color: #818181;}h1, h2, h3, h4, h5, h6 {line-height: 150%;font-weight: normal;}h4, h5, h6 {font-weight: bold;}h1 {text-align: center;}</style>
 </head>
 <body>
 <header id="title-block-header">
@@ -178,30 +31,22 @@
 <p><strong>Авторы: Krom, Lewin and Rey</strong></p>
 <hr />
 <p><a href="#deciduous_tree-системные-требования">Системные
-требования</a> · <a href="#dagger-установка">Установка</a> · <a
-href="#axe-игра">Игра</a> · <a
-href="#scroll-часто-задаваемые-вопросы">Часто задаваемые вопросы</a> ·
+требования</a> · <a href="#dagger-установка">Установка</a> · <a href="#axe-игра">Игра</a> · <a href="#scroll-часто-задаваемые-вопросы">Часто задаваемые вопросы</a> ·
 <a href="#european_castle-сообщество-и-обратная-связь">Сообщество и
-обратная связь</a> · <a
-href="#pick-известные-ошибки-и-неточности">Известные ошибки</a> · <a
-href="#bow_and_arrow-исходный-код">Исходные коды</a> · <a
-href="#open_book-создатели">Создатели</a> · <a
-href="#crossed_swords-правовые-обязательства">Правовые
+обратная связь</a> · <a href="#pick-известные-ошибки-и-неточности">Известные ошибки</a> · <a href="#bow_and_arrow-исходный-код">Исходные коды</a> · <a href="#open_book-создатели">Создатели</a> · <a href="#crossed_swords-правовые-обязательства">Правовые
 обязательства</a></p>
 <hr />
-<h2 id="deciduous_tree-системные-требования"><span class="emoji"
-data-emoji="deciduous_tree">🌳</span> Системные требования</h2>
+<h2 id="deciduous_tree-системные-требования"><span class="emoji" data-emoji="deciduous_tree">🌳</span> Системные требования</h2>
 <ul>
 <li>операционная система: Microsoft Windows или Linux с Wine;</li>
 <li>любой двухъядерный процессор;</li>
 <li>512MB оперативной памяти;</li>
 <li>3D ускоритель с поддержкой OpenGL версии 1.5 или выше</li>
 </ul>
-<h2 id="dagger-установка"><span class="emoji"
-data-emoji="dagger">🗡️</span> Установка</h2>
+<h2 id="dagger-установка"><span class="emoji" data-emoji="dagger">🗡️</span> Установка</h2>
 <ol type="1">
-<li>Приобретите оригинальную игру "Knights and Merchants: The Peasants
-Rebellion" (В РФ была локализована как: "Война и мир") :
+<li>Приобретите оригинальную игру &quot;Knights and Merchants: The Peasants
+Rebellion&quot; (В РФ была локализована как: &quot;Война и мир&quot;) :
 <ul>
 <li>Установка с оригинального CD диска или с сайта GOG.com также
 подойдёт.</li>
@@ -209,17 +54,16 @@ Rebellion" (В РФ была локализована как: "Война и м�
 хотя бы раз, чтобы при установке KaM Remake игра была обнаружена на
 устройстве.</li>
 <li>Если вы пользователь ОС Linux, по этой ссылке можно найти инструкцию
-для установки игры на эту операционную систему. <a
-href="https://github.com/reyandme/kam_remake/wiki/Game-installation-on-Linux">https://github.com/reyandme/kam_remake/wiki/Game-installation-on-Linux</a></li>
+для установки игры на эту операционную систему. <a href="https://github.com/reyandme/kam_remake/wiki/Game-installation-on-Linux">https://github.com/reyandme/kam_remake/wiki/Game-installation-on-Linux</a></li>
 </ul></li>
 <li>Запустите установку KaM Ramake и следуйте инструкциям.
 <ul>
-<li>In case it shows error "Мастер установки не обнаружил установленной
-игры Knights and Merchants: The Peasants Rebellion.", but you already
+<li>In case it shows error &quot;Мастер установки не обнаружил установленной
+игры Knights and Merchants: The Peasants Rebellion.&quot;, but you already
 installed TPR long time ago, try installing TPR again, as it is possible
 it got corrupted over time.</li>
-<li>In case the installer window is not shown at all: right click "KaM
-Remake installer.exe" -&gt; tab General -&gt; Security: set [v]
+<li>In case the installer window is not shown at all: right click &quot;KaM
+Remake installer.exe&quot; -&gt; tab General -&gt; Security: set [v]
 Unblock</li>
 </ul></li>
 <li>KaM Remake использует OpenGL для отрисовки графики. Если при игре
@@ -227,20 +71,19 @@ Unblock</li>
 вашей графической карты и убедитесь что вы используете последние
 драйверы.</li>
 <li>Запуск игры происходит с помощью исполнительного файла -
-KaM_Remake.exe или из панели "Пуск" если была проставлена галочка
-"Создать ярлыки".</li>
+KaM_Remake.exe или из панели &quot;Пуск&quot; если была проставлена галочка
+&quot;Создать ярлыки&quot;.</li>
 </ol>
 <h2 id="axe-игра"><span class="emoji" data-emoji="axe">🪓</span>
 Игра</h2>
 <h3 id="multiplayer">Multiplayer</h3>
-<p>Чтобы начать играть нажмите кнопку "Сетевая игра". Вы можете выбрать
+<p>Чтобы начать играть нажмите кнопку &quot;Сетевая игра&quot;. Вы можете выбрать
 любой пустой сервер если вы хотите создать новое лобби или
 присоединиться к существующему лобби.</p>
-<p>Также можно создать локальный сервер используя кнопку "Создать
-сервер"</p>
+<p>Также можно создать локальный сервер используя кнопку &quot;Создать
+сервер&quot;</p>
 <p>Если вы хотите создать новый сервер для сообщества, то инструкцию
-можео найти по этой ссылке: <a
-href="https://github.com/reyandme/kam_remake/blob/master/Docs/Readme/technical.md">https://github.com/reyandme/kam_remake/blob/master/Docs/Readme/technical.md</a></p>
+можео найти по этой ссылке: <a href="https://github.com/reyandme/kam_remake/blob/master/Docs/Readme/technical.md">https://github.com/reyandme/kam_remake/blob/master/Docs/Readme/technical.md</a></p>
 <h3 id="горячие-клавиши">Горячие клавиши</h3>
 <p><strong>В игре доступны следующие горячие клавиши.:</strong></p>
 <ul>
@@ -270,23 +113,20 @@ href="https://github.com/reyandme/kam_remake/blob/master/Docs/Readme/technical.m
 </ul>
 <p>Для более подробной информации о клавиатурных сокращениях посетите
 соответствующую страницу Wiki игры:<br />
-<a
-href="https://github.com/reyandme/kam_remake/wiki/Controls">https://github.com/reyandme/kam_remake/wiki/Controls</a></p>
+<a href="https://github.com/reyandme/kam_remake/wiki/Controls">https://github.com/reyandme/kam_remake/wiki/Controls</a></p>
 <h3 id="установка-карткампаний-созданных-сообществом">Установка
 карт/кампаний созданных сообществом:</h3>
 <p>Карты должны быть добавлены в папку Maps(для одиночной игры) или в
 папку MapsMP(для сетевой игры). Кампании нужно копировать в папку
 Campaigns. Папки Maps, MapsMP, Campaigns находятся в каталоге куда была
 установлена игра.</p>
-<p>Карты сделанные сообществом можно найти по ссылке <a
-href="https://knights-tavern.com">https://knights-tavern.com</a>.</p>
+<p>Карты сделанные сообществом можно найти по ссылке <a href="https://knights-tavern.com">https://knights-tavern.com</a>.</p>
 <h3 id="добавление-собственной-музыки">Добавление собственной
 музыки:</h3>
-<p>Вы можете скопировать ваши MP3/OGG файлы в каталог "KaM
-Remake\Music", и они будут автоматически добавлены в список
+<p>Вы можете скопировать ваши MP3/OGG файлы в каталог &quot;KaM
+Remake\Music&quot;, и они будут автоматически добавлены в список
 воспроизведения.</p>
-<h2 id="scroll-часто-задаваемые-вопросы"><span class="emoji"
-data-emoji="scroll">📜</span> Часто задаваемые вопросы</h2>
+<h2 id="scroll-часто-задаваемые-вопросы"><span class="emoji" data-emoji="scroll">📜</span> Часто задаваемые вопросы</h2>
 <p><strong>Падение игры без сообщения:</strong><br />
 Если у вас в игре низкая частота смены кадров, это может быть вызвано
 старыми или отсутствующими драйверами OpenGL. Проверьте вашу версию
@@ -309,41 +149,28 @@ data-emoji="scroll">📜</span> Часто задаваемые вопросы</
 форме, если вы хотите, чтобы мы могли связаться с вами по поводу
 ошибки.</p>
 <p><strong>Остались вопросы:</strong><br />
-Смотри FAQ по ссылке <a
-href="https://www.kamremake.com/faq/">https://www.kamremake.com/faq/</a></p>
-<h2 id="european_castle-сообщество-и-обратная-связь"><span class="emoji"
-data-emoji="european_castle">🏰</span> Сообщество и обратная связь</h2>
-<p>Присоединяйтесь к нашему сообществу в Discord <a
-href="https://discord.gg/UkkYceR">https://discord.gg/UkkYceR</a>. Мы
+Смотри FAQ по ссылке <a href="https://www.kamremake.com/faq/">https://www.kamremake.com/faq/</a></p>
+<h2 id="european_castle-сообщество-и-обратная-связь"><span class="emoji" data-emoji="european_castle">🏰</span> Сообщество и обратная связь</h2>
+<p>Присоединяйтесь к нашему сообществу в Discord <a href="https://discord.gg/UkkYceR">https://discord.gg/UkkYceR</a>. Мы
 будем рады вашим комментариям, предложениям и вашей поддержке.<br />
 Если вы увлекаетесь программированием на Delphi, документацией,
 графическим дизайном, музыкой, переводами, идеями для улучшения игры -
-пожалуйста пишите нам на почту или в Discord. Также проверьте <a
-href="https://github.com/reyandme/kam_remake/wiki/Contributions">https://github.com/reyandme/kam_remake/wiki/Contributions</a>.</p>
-<h2 id="pick-известные-ошибки-и-неточности"><span class="emoji"
-data-emoji="pick">⛏️</span> Известные ошибки и неточности</h2>
+пожалуйста пишите нам на почту или в Discord. Также проверьте <a href="https://github.com/reyandme/kam_remake/wiki/Contributions">https://github.com/reyandme/kam_remake/wiki/Contributions</a>.</p>
+<h2 id="pick-известные-ошибки-и-неточности"><span class="emoji" data-emoji="pick">⛏️</span> Известные ошибки и неточности</h2>
 <p>Осадная мастерская в данный момент отсутствует в игре.</p>
-<h2 id="bow_and_arrow-исходный-код"><span class="emoji"
-data-emoji="bow_and_arrow">🏹</span> Исходный код</h2>
+<h2 id="bow_and_arrow-исходный-код"><span class="emoji" data-emoji="bow_and_arrow">🏹</span> Исходный код</h2>
 <p>Ссылка на исходный код KaM Remake:<br />
-<a
-href="https://github.com/reyandme/kam_remake">https://github.com/reyandme/kam_remake</a><br />
+<a href="https://github.com/reyandme/kam_remake">https://github.com/reyandme/kam_remake</a><br />
 Ссылка на Wiki с информацией об игре:<br />
-<a
-href="https://github.com/reyandme/kam_remake/wiki">https://github.com/reyandme/kam_remake/wiki</a><br />
+<a href="https://github.com/reyandme/kam_remake/wiki">https://github.com/reyandme/kam_remake/wiki</a><br />
 В случае возникновения ошибкок, пожалуйста сообщайте о них нам,
 используя встроенный интерфейс по отправке отчётов об ошибке или по
-ссылке: <a
-href="https://github.com/reyandme/kam_remake/issues">https://github.com/reyandme/kam_remake/issues</a><br />
+ссылке: <a href="https://github.com/reyandme/kam_remake/issues">https://github.com/reyandme/kam_remake/issues</a><br />
 или на нашем канале Discord.</p>
-<h2 id="open_book-создатели"><span class="emoji"
-data-emoji="open_book">📖</span> Создатели</h2>
-<p>Ведущий программист - Krom (<a
-href="mailto:kromster80@gmail.com">mailto:kromster80@gmail.com</a>)<br />
-Программист - Rey (<a
-href="mailto:kamremake.rey@gmail.com">mailto:kamremake.rey@gmail.com</a>)
-Программист - Lewin (<a
-href="mailto:lewinjh@gmail.com">mailto:lewinjh@gmail.com</a>)<br />
+<h2 id="open_book-создатели"><span class="emoji" data-emoji="open_book">📖</span> Создатели</h2>
+<p>Ведущий программист - Krom (<a href="mailto:kromster80@gmail.com">mailto:kromster80@gmail.com</a>)<br />
+Программист - Rey (<a href="mailto:kamremake.rey@gmail.com">mailto:kamremake.rey@gmail.com</a>)
+Программист - Lewin (<a href="mailto:lewinjh@gmail.com">mailto:lewinjh@gmail.com</a>)<br />
 Программист - Toxic (Advanced AI and random map generator) и многие
 другие...</p>
 <p>Особая благодарность Alex, который написал ядро структуры кода в 2008
@@ -355,8 +182,7 @@ Harold, Humbelum, JBSnorro, The Knight, Litude (Real Hotdog), Merchator,
 Nick, Thunderwolf, Vas, andreus, ZblCoder и многим другим), кто помогал
 нам с декодированием, советами, идеями и поддержкой.<br />
 В игре использованы иконки от famfamfam и FatCow.</p>
-<h2 id="crossed_swords-правовые-обязательства"><span class="emoji"
-data-emoji="crossed_swords">⚔️</span> Правовые обязательства</h2>
+<h2 id="crossed_swords-правовые-обязательства"><span class="emoji" data-emoji="crossed_swords">⚔️</span> Правовые обязательства</h2>
 <ol type="1">
 <li>Коммерческое использование продукта запрещено.</li>
 <li>Все использованные имена, символы или другие защищенные авторскими
@@ -368,8 +194,8 @@ data-emoji="crossed_swords">⚔️</span> Правовые обязательс�
 <li>Вы можете загрузить данный мод на ваш сайт/сервер/домашнюю страницу,
 но, пожалуйста, предварительно сообщите нам об этом.</li>
 <li>Мы предполагаем, что вы (пользователь/игрок) располагайте
-собственной лицензионной копией игры "Knights and Merchants: The
-Peasants Rebellion", в противном случае вам следует купить игру, прежде
+собственной лицензионной копией игры &quot;Knights and Merchants: The
+Peasants Rebellion&quot;, в противном случае вам следует купить игру, прежде
 чем вы начнете играть в KaM Remake. Невыполнение этого требования будет
 нарушением лицензионного соглашения.</li>
 </ol>
