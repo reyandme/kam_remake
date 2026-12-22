@@ -92,16 +92,16 @@ The KaM Remake source code is available at our project page:
 <https://github.com/reyandme/kam_remake>  
 Here you can find our game Wiki:  
 <https://github.com/reyandme/kam_remake/wiki>  
-We encourage you to submit bugs using built-in interface:  
+We encourage you to submit bugs using built-in interface or GitHub issues page:  
 <https://github.com/reyandme/kam_remake/issues>  
 or on our Discord channel.
 
 ## :open_book: Credits
 
 Lead programmer - Krom (<mailto:kromster80@gmail.com>)  
-Programmer - Rey (<mailto:kamremake.rey@gmail.com>) 
+Programmer - Rey (<mailto:kamremake.rey@gmail.com>)  
 Programmer - Lewin (<mailto:lewinjh@gmail.com>)  
-Programmer - Toxic (Advanced AI and random map generator)
+Programmer - Toxic (Advanced AI and random map generator)  
 and many more...  
  
 Thanks to Alex who introduced the core design back in 2008  

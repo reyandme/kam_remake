@@ -88,7 +88,7 @@ Kriegswerkstatt ist nicht funktionsfähig.
 
 Der KaM Remake-Quelltext ist auf unserer Projektseite verfügbar:  
 <https://github.com/reyandme/kam_remake>  
-Hier kann man unsere Spiel-Wiki finden:
+Hier kann man unsere Spiel-Wiki finden:  
 <https://github.com/reyandme/kam_remake/wiki>  
 Hier könnt ihr uns Fehler berichten:  
 <https://github.com/reyandme/kam_remake/issues>  
@@ -99,7 +99,7 @@ oder auf unserem Discord-Kanal.
 Leitender Programmierer  - Krom (<mailto:kromster80@gmail.com>)  
 Programmierer - Rey (<mailto:kamremake.rey@gmail.com>)  
 Programmierer - Lewin (<mailto:lewinjh@gmail.com>)  
-Programmierer - Toxic (Fortgeschrittene KI und Zufallskarten-Generator)
+Programmierer - Toxic (Fortgeschrittene KI und Zufallskarten-Generator)  
 und viele mehr...  
  
 Danke an Alex, der uns 2008 in das Core Design eingewiesen hat.  

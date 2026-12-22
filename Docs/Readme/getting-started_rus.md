@@ -86,20 +86,20 @@
 
 ## :bow_and_arrow: Исходный код
 
-Ссылка на исходный код KaM Remake:  
+Исходный код KaM Remake:  
 <https://github.com/reyandme/kam_remake>  
-Ссылка на Wiki с информацией об игре:  
+Wiki с информацией об игре:  
 <https://github.com/reyandme/kam_remake/wiki>  
-В случае возникновения ошибкок, пожалуйста сообщайте о них нам, используя встроенный интерфейс по отправке отчётов об ошибке или по ссылке:
+В случае возникновения ошибок, пожалуйста сообщайте о них нам, используя встроенный интерфейс по отправке отчётов об ошибке или по ссылке:
 <https://github.com/reyandme/kam_remake/issues>  
 или на нашем канале Discord.
 
 ## :open_book: Создатели
 
 Ведущий программист  - Krom (<mailto:kromster80@gmail.com>)  
-Программист - Rey (<mailto:kamremake.rey@gmail.com>) 
+Программист - Rey (<mailto:kamremake.rey@gmail.com>)  
 Программист - Lewin (<mailto:lewinjh@gmail.com>)  
-Программист - Toxic (Advanced AI and random map generator)
+Программист - Toxic (Advanced AI and random map generator)  
 и многие другие...
  
 Особая благодарность Alex, который написал ядро структуры кода в 2008 г.  
