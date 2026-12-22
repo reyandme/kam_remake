@@ -220,7 +220,8 @@ begin
     //Set BestCompleteDifficulty as default
     if fCampaign.SavedData.MapsProgressData[fMapIndex].Completed then
       defMD := fCampaign.SavedData.MapsProgressData[fMapIndex].BestCompletedDifficulty
-    else if oldMD <> mdNone then
+    else
+    if oldMD <> mdNone then
       defMD := oldMD
     else
       defMD := mdNormal;
@@ -242,7 +243,8 @@ begin
 
     DropBox_Difficulty.DoSetVisible;
     Label_Difficulty.DoSetVisible;
-  end else begin
+  end else
+  begin
     Label_Difficulty.Hide;
     DropBox_Difficulty.Clear;
     DropBox_Difficulty.Hide;
