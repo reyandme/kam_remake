@@ -13,3 +13,6 @@
 [submodule "Utils/GameBuilder (from kp-wiki)"]
 	path = Utils/GameBuilder (from kp-wiki)
 	url = https://github.com/KP-Wiki/GameBuilder.git
+[submodule "Utils/ScriptingEditor (from kp-wiki)"]
+	path = Utils/ScriptingEditor (from kp-wiki)
+	url = https://github.com/KP-Wiki/ScriptingEditor
