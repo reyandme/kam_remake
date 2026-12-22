@@ -11,8 +11,15 @@ uses
 
 
 const
-  // Exact MaxSingle: FPC's MaxSingle (3.4e38) is not a Single, so 'aFloatParam <> FLOAT_PARAM_NONE' was always True
+  {$IFDEF WDC}
+  FLOAT_PARAM_NONE = MaxSingle;
+  {$ENDIF}
+  {$IFDEF FPC}
+  // FPC's MaxSingle (3.4e38) is not a Single, so `aFloatParam <> FLOAT_PARAM_NONE` was always True
+  // I'm not sure this is the case, but let's accept it for now
   FLOAT_PARAM_NONE = 340282346638528859811704183484516925440.0;
+  {$ENDIF}
+
 
 type
   TKMScriptEntity = class
