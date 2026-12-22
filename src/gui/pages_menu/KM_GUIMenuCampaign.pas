@@ -225,7 +225,7 @@ begin
 
     for MD in availableDifficultyLevels do
     begin
-      DropBox_Difficulty.Add(gResTexts[DIFFICULTY_LEVELS_TX[MD]], Byte(MD));
+      DropBox_Difficulty.Add(gResTexts[DIFFICULTY_LEVELS_TX[MD]], Ord(MD));
 
       if MD = defaultDifficulty then
         DropBox_Difficulty.ItemIndex := DropBox_Difficulty.Count - 1;
