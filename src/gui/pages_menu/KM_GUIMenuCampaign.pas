@@ -204,6 +204,8 @@ var
   MD: TKMMissionDifficulty;
   availableDifficultyLevels: TKMMissionDifficultySet;
 begin
+  DropBox_Difficulty.Clear;
+
   //Difficulty levels
   if fCampaign.Spec.MapsInfo[fMapIndex].TxtInfo.HasDifficultyLevels then
   begin
@@ -220,8 +222,6 @@ begin
     else
     if prevDifficulty <> mdNone then
       defaultDifficulty := prevDifficulty;
-
-    DropBox_Difficulty.Clear;
 
     for MD in availableDifficultyLevels do
     begin
@@ -242,7 +242,6 @@ begin
   end else
   begin
     Label_Difficulty.Hide;
-    DropBox_Difficulty.Clear;
     DropBox_Difficulty.Hide;
   end;
 
