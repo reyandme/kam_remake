@@ -1391,7 +1391,8 @@ begin
   if Self = nil then Exit(False);
 
   Result := (DifficultyLevels <> []);
-  //We consider there is no difficulty levels, if only one is presented
+
+  // We say that there are no difficulty levels, if there is only one
   for MD := MISSION_DIFFICULTY_MIN to MISSION_DIFFICULTY_MAX do
     Result := Result and (DifficultyLevels <> [MD]);
 end;
