@@ -395,8 +395,7 @@ begin
 end;
 
 
-procedure TKMScriptEvents.CallEventHandlers(aEventType: TKMScriptEventType; const aParams: array of Integer;
-                                            aFloatParam: Single = FLOAT_PARAM_NONE);
+procedure TKMScriptEvents.CallEventHandlers(aEventType: TKMScriptEventType; const aParams: array of Integer; aFloatParam: Single = FLOAT_PARAM_NONE);
 var
   I: Integer;
 begin
@@ -562,7 +561,8 @@ begin
       3: TKMScriptEventProc3I(aProc.Handler)(aIntParams[0], aIntParams[1], aIntParams[2]);
       4: TKMScriptEventProc4I(aProc.Handler)(aIntParams[0], aIntParams[1], aIntParams[2], aIntParams[3]);
       5: TKMScriptEventProc5I(aProc.Handler)(aIntParams[0], aIntParams[1], aIntParams[2], aIntParams[3], aIntParams[4]);
-      else raise Exception.Create('Unexpected Length(aParams)');
+    else
+      raise Exception.Create('Unexpected Length(aParams)');
     end;
   except
     HandleScriptProcCallError('script event handler ''' + aProc.ProcName + '''');
