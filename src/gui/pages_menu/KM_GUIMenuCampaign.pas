@@ -201,7 +201,6 @@ end;
 
 procedure TKMMenuCampaign.UpdateDifficultyLevel;
 var
-  I: Integer;
   MD: TKMMissionDifficulty;
   availableDifficultyLevels: TKMMissionDifficultySet;
 begin
@@ -223,15 +222,13 @@ begin
       defaultDifficulty := prevDifficulty;
 
     DropBox_Difficulty.Clear;
-    I := 0;
 
     for MD in availableDifficultyLevels do
     begin
       DropBox_Difficulty.Add(gResTexts[DIFFICULTY_LEVELS_TX[MD]], Byte(MD));
 
       if MD = defaultDifficulty then
-        DropBox_Difficulty.ItemIndex := I;
-      Inc(I);
+        DropBox_Difficulty.ItemIndex := DropBox_Difficulty.Count - 1;
     end;
 
     if not DropBox_Difficulty.IsSelected then
