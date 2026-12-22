@@ -206,16 +206,13 @@ var
   availableDifficultyLevels: TKMMissionDifficultySet;
 begin
   //Difficulty levels
-  var prevDifficulty := mdNone;
   if fCampaign.Spec.MapsInfo[fMapIndex].TxtInfo.HasDifficultyLevels then
   begin
     availableDifficultyLevels := fCampaign.Spec.MapsInfo[fMapIndex].TxtInfo.DifficultyLevels;
 
+    var prevDifficulty := mdNone;
     if gGameSettings.CampaignLastDifficulty in availableDifficultyLevels then
       prevDifficulty := gGameSettings.CampaignLastDifficulty;
-
-    DropBox_Difficulty.Clear;
-    I := 0;
 
     // Set BestCompleteDifficulty as default
     var defaultDifficulty := mdNormal;
@@ -224,6 +221,9 @@ begin
     else
     if prevDifficulty <> mdNone then
       defaultDifficulty := prevDifficulty;
+
+    DropBox_Difficulty.Clear;
+    I := 0;
 
     for MD in availableDifficultyLevels do
     begin
@@ -234,11 +234,11 @@ begin
       Inc(I);
     end;
 
-    // Show DropList up to fit 1024 height screen
-    DropBox_Difficulty.DropUp := DropBox_Difficulty.Count > 3;
-
     if not DropBox_Difficulty.IsSelected then
       DropBox_Difficulty.ItemIndex := 0;
+
+    // Show DropList up to fit 1024 height screen
+    DropBox_Difficulty.DropUp := DropBox_Difficulty.Count > 3;
 
     DropBox_Difficulty.DoSetVisible;
     Label_Difficulty.DoSetVisible;
