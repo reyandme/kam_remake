@@ -40,6 +40,7 @@ uses
   RXXPackerForm in 'RXXPackerForm.pas' {RXXForm1},
   KM_RXXPacker in 'KM_RXXPacker.pas',
   KM_RXXPackerManager in 'KM_RXXPackerManager.pas',
+  KM_RXXPackerSetup in 'KM_RXXPackerSetup.pas',
 
   KM_SoftShadows in '..\..\src\utils\algorithms\KM_SoftShadows.pas',
   KM_BinPacking in '..\..\src\utils\algorithms\KM_BinPacking.pas',

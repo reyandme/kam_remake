@@ -3,16 +3,13 @@ unit KM_RXXPackerManager;
 interface
 uses
   System.SysUtils,
+  KM_RXXPackerSetup,
   KM_ResTypes, KM_ResPalettes, KM_ResSprites;
 
 
 type
   TKMRXXPackerManager = class
   private
-    fSourcePathRX: string;
-    fSourcePathInterp: string;
-    fDestinationPath: string;
-
     fPalettes: TKMResPalettes;
     fOnMessage: TProc<string>;
 
@@ -20,23 +17,12 @@ type
 
     procedure DoLog(aMsg: string);
 
-    procedure SetDestinationPath(const aValue: string);
-    procedure SetSourcePathInterp(const aValue: string);
-    procedure SetSourcePathRX(const aValue: string);
-    procedure PackAsync(aRxSet: TRXTypeSet);
-    procedure PackSync(aRxSet: TRXTypeSet);
+    procedure PackAsync(aRxSetup: TKMRXXPackerSetup);
+    procedure PackSync(aRxSetup: TKMRXXPackerSetup);
   public
-    PackToRXX: Boolean;
-    PackToRXA: Boolean;
-    RXXFormat: TKMRXXFormat;
-
     constructor Create(aPalettes: TKMResPalettes; aOnMessage: TProc<string>);
 
-    procedure PackSet(aRxSet: TRXTypeSet);
-
-    property SourcePathRX: string read fSourcePathRX write SetSourcePathRX;
-    property SourcePathInterp: string read fSourcePathInterp write SetSourcePathInterp;
-    property DestinationPath: string read fDestinationPath write SetDestinationPath;
+    procedure PackSet(aRxSetup: TKMRXXPackerSetup);
 
     class function GetAvailableToPack(const aPath: string): TRXTypeSet;
   end;
@@ -52,11 +38,6 @@ uses
 constructor TKMRXXPackerManager.Create(aPalettes: TKMResPalettes; aOnMessage: TProc<string>);
 begin
   inherited Create;
-
-  // Default values
-  PackToRXX := True;
-  PackToRXA := False;
-  RXXFormat := rxxTwo;
 
   fPalettes := aPalettes;
   fOnMessage := aOnMessage;
@@ -80,7 +61,7 @@ begin
 end;
 
 
-procedure TKMRXXPackerManager.PackAsync(aRxSet: TRXTypeSet);
+procedure TKMRXXPackerManager.PackAsync(aRxSetup: TKMRXXPackerSetup);
   procedure CaptureAndCreateThread(aRT: TRXType; aThreadList: TList<TThread>);
   begin
     var t := TThread.CreateAnonymousThread(
@@ -90,7 +71,7 @@ procedure TKMRXXPackerManager.PackAsync(aRxSet: TRXTypeSet);
 
         fOnMessage('Creating thread for ' + RX_INFO[aRT].FileName);
 
-        var rxxPacker := TKMRXXPacker.Create(aRT, fSourcePathRX, fSourcePathInterp, fDestinationPath, PackToRXX, PackToRXA, RXXFormat, fPalettes, DoLog);
+        var rxxPacker := TKMRXXPacker.Create(aRT, aRxSetup.SourcePathRX, aRxSetup.SourcePathInterp, aRxSetup.DestinationPath, aRxSetup.PackToRXX, aRxSetup.PackToRXA, aRxSetup.RXXFormat, fPalettes, DoLog);
         rxxPacker.Pack;
         rxxPacker.Free;
       end);
@@ -103,7 +84,7 @@ begin
   var threadList := TList<TThread>.Create;
   try
     for var I := Low(TRXType) to High(TRXType) do
-    if I in aRxSet then
+    if I in aRxSetup.RxSet then
       CaptureAndCreateThread(I, threadList);
 
     for var t in threadList do
@@ -117,56 +98,38 @@ begin
 end;
 
 
-procedure TKMRXXPackerManager.PackSync(aRxSet: TRXTypeSet);
+procedure TKMRXXPackerManager.PackSync(aRxSetup: TKMRXXPackerSetup);
 begin
   for var I := Low(TRXType) to High(TRXType) do
-  if I in aRxSet then
+  if I in aRxSetup.RxSet then
   begin
-    var rxxPacker := TKMRXXPacker.Create(I, fSourcePathRX, fSourcePathInterp, fDestinationPath, PackToRXX, PackToRXA, RXXFormat, fPalettes, DoLog);
+    var rxxPacker := TKMRXXPacker.Create(I, aRxSetup.SourcePathRX, aRxSetup.SourcePathInterp, aRxSetup.DestinationPath, aRxSetup.PackToRXX, aRxSetup.PackToRXA, aRxSetup.RXXFormat, fPalettes, DoLog);
     rxxPacker.Pack;
     rxxPacker.Free;
   end;
 end;
 
 
-procedure TKMRXXPackerManager.PackSet(aRxSet: TRXTypeSet);
+procedure TKMRXXPackerManager.PackSet(aRxSetup: TKMRXXPackerSetup);
 begin
-  if not DirectoryExists(SourcePathRX) then
+  if not DirectoryExists(aRxSetup.SourcePathRX) then
   begin
-    fOnMessage('Cannot find "' + SourcePathRX + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
+    fOnMessage('Cannot find "' + aRxSetup.SourcePathRX + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
     Exit;
   end;
 
-  if PackToRXA and not DirectoryExists(SourcePathInterp) then
+  if aRxSetup.PackToRXA and not DirectoryExists(aRxSetup.SourcePathInterp) then
   begin
-    fOnMessage('Cannot find "' + SourcePathInterp + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
+    fOnMessage('Cannot find "' + aRxSetup.SourcePathInterp + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
     Exit;
   end;
 
   fTimeBegin := Now;
 
-  PackASync(aRxSet);
-  //PackSync(aRxSet);
+  PackASync(aRxSetup);
+  //PackSync(aRxSetup);
 
   fOnMessage(Format('Everything packed in %dsec', [Round((Now - fTimeBegin) * SecsPerDay)]));
-end;
-
-
-procedure TKMRXXPackerManager.SetDestinationPath(const aValue: string);
-begin
-  fDestinationPath := IncludeTrailingPathDelimiter(aValue);
-end;
-
-
-procedure TKMRXXPackerManager.SetSourcePathInterp(const aValue: string);
-begin
-  fSourcePathInterp := IncludeTrailingPathDelimiter(aValue);
-end;
-
-
-procedure TKMRXXPackerManager.SetSourcePathRX(const aValue: string);
-begin
-  fSourcePathRX := IncludeTrailingPathDelimiter(aValue);
 end;
 
 

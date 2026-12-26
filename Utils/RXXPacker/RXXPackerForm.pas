@@ -55,7 +55,7 @@ type
 implementation
 uses
   INIFiles,
-  KM_RXXPackerManager,
+  KM_RXXPackerManager, KM_RXXPackerSetup,
   KM_ResHouses, KM_ResUnits, KM_ResTypes,
   KM_Points;
 
@@ -216,9 +216,6 @@ end;
 
 
 procedure TRXXForm1.btnPackRXXClick(Sender: TObject);
-var
-  rxSet: TRXTypeSet;
-  I: Integer;
 begin
   btnPackRXX.Enabled := False;
   chkPackToRXX.Enabled := False;
@@ -227,10 +224,21 @@ begin
   rbRXXFormat1.Enabled := False;
   rbRXXFormat2.Enabled := False;
 
-  rxSet := [];
-  for I := 0 to ListBox1.Items.Count - 1 do
+  var rxSetup := TKMRXXPackerSetup.NewDefault;
+  rxSetup.SourcePathRX      := edSourceRxPath.Text;
+  rxSetup.SourcePathInterp  := edSourceInterpPath.Text;
+  rxSetup.DestinationPath   := edDestinationPath.Text;
+  rxSetup.PackToRXX         := chkPackToRXX.Checked;
+  rxSetup.PackToRXA         := chkPackToRXA.Checked;
+  if rbRXXFormat0.Checked then rxSetup.RXXFormat := rxxZero;
+  if rbRXXFormat1.Checked then rxSetup.RXXFormat := rxxOne;
+  if rbRXXFormat2.Checked then rxSetup.RXXFormat := rxxTwo;
+
+  for var I := 0 to ListBox1.Items.Count - 1 do
     if ListBox1.Selected[I] then
-      rxSet := rxSet + [TRXType(ListBox1.Items.Objects[I])];
+      rxSetup.RxSet := rxSetup.RxSet + [TRXType(ListBox1.Items.Objects[I])];
+
+  rxSetup.Prepare;
 
   DoLog('Starting thread');
 
@@ -240,17 +248,8 @@ begin
       var rxxPackerManager := TKMRXXPackerManager.Create(fPalettes, DoLog);
 
       try
-        rxxPackerManager.SourcePathRX      := edSourceRxPath.Text;
-        rxxPackerManager.SourcePathInterp  := edSourceInterpPath.Text;
-        rxxPackerManager.DestinationPath   := edDestinationPath.Text;
-        rxxPackerManager.PackToRXX     := chkPackToRXX.Checked;
-        rxxPackerManager.PackToRXA     := chkPackToRXA.Checked;
-        if rbRXXFormat0.Checked then rxxPackerManager.RXXFormat := rxxZero;
-        if rbRXXFormat1.Checked then rxxPackerManager.RXXFormat := rxxOne;
-        if rbRXXFormat2.Checked then rxxPackerManager.RXXFormat := rxxTwo;
-
         try
-          rxxPackerManager.PackSet(rxSet);
+          rxxPackerManager.PackSet(rxSetup);
         except
           on E: Exception do
             MessageBox(Handle, PWideChar(E.Message), 'Error', MB_ICONEXCLAMATION or MB_OK);
