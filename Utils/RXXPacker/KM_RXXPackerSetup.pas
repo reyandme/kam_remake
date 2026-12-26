@@ -44,6 +44,12 @@ begin
   PathSourceOriginalAndRemake := IncludeTrailingPathDelimiter(PathSourceOriginalAndRemake);
   PathSourceInterpolated      := IncludeTrailingPathDelimiter(PathSourceInterpolated);
   PathDestination             := IncludeTrailingPathDelimiter(PathDestination);
+
+  if not DirectoryExists(PathSourceOriginalAndRemake) then
+    raise Exception.Create('Cannot find "' + PathSourceOriginalAndRemake + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
+
+  if PackToRXA and not DirectoryExists(PathSourceInterpolated) then
+    raise Exception.Create('Cannot find "' + PathSourceInterpolated + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
 end;
 
 

@@ -112,18 +112,6 @@ end;
 
 procedure TKMRXXPackerManager.PackSet(aRxSetup: TKMRXXPackerSetup);
 begin
-  if not DirectoryExists(aRxSetup.PathSourceOriginalAndRemake) then
-  begin
-    fOnMessage('Cannot find "' + aRxSetup.PathSourceOriginalAndRemake + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
-    Exit;
-  end;
-
-  if aRxSetup.PackToRXA and not DirectoryExists(aRxSetup.PathSourceInterpolated) then
-  begin
-    fOnMessage('Cannot find "' + aRxSetup.PathSourceInterpolated + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
-    Exit;
-  end;
-
   fTimeBegin := Now;
 
   PackASync(aRxSetup);
