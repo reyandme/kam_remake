@@ -42,7 +42,7 @@ begin
   Writeln(' - d %s - destination path');
   Writeln(' - rxa - pack to RXA files');
   Writeln(' - all - pack all RX libraries');
-  Writeln(' - %s - pack specific RX library');
+  Writeln(' - %s - pack specific RX library (trees, houses, units, gui, guimain, tileset)');
   Writeln('');
   Writeln('Usage examples:');
   Writeln(' - RxxPacker.exe srx "C:\kmr_sprites\" sint "C:\kmr_sprites_interp\" d "C:\kmr_sprites\out\" all');
@@ -74,7 +74,7 @@ begin
       end else
         raise Exception.Create('Source RX sprites path ("srx") not specified');
 
-    if LowerCase(fParams[I]) = 'sint'then
+    if LowerCase(fParams[I]) = 'sint' then
       if I < fParams.Count - 1 then
       begin
         fSourcePathInterp := fParams[I+1];
