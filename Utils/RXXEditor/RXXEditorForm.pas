@@ -11,9 +11,9 @@ uses
 type
   TfmRXXEditor = class(TForm)
     btnAdd: TButton;
-    OpenDialog1: TOpenDialog;
-    SaveDialog1: TSaveDialog;
-    SelectDirectoryDialog1: TFileOpenDialog;
+    odLoadRxx: TOpenDialog;
+    sdSaveRxx: TSaveDialog;
+    sdSaveRxxFolder: TFileOpenDialog;
     btnSaveRXX: TButton;
     lbSpritesList: TListBox;
     btnLoadRXX: TButton;
@@ -33,8 +33,8 @@ type
     chbImageStretch: TCheckBox;
     Label4: TLabel;
     procedure FormCreate(Sender: TObject);
-    procedure OpenDialog1Show(Sender: TObject);
-    procedure SaveDialog1Show(Sender: TObject);
+    procedure odLoadRxxShow(Sender: TObject);
+    procedure sdSaveRxxShow(Sender: TObject);
     procedure btnLoadRXXClick(Sender: TObject);
     procedure btnAddClick(Sender: TObject);
     procedure btnSaveRXXClick(Sender: TObject);
@@ -136,17 +136,17 @@ begin
 end;
 
 
-procedure TfmRXXEditor.OpenDialog1Show(Sender: TObject);
+procedure TfmRXXEditor.odLoadRxxShow(Sender: TObject);
 begin
   //Win7 needs InitialDir to be set OnShow after Execute
-  OpenDialog1.InitialDir := ExeDir;
+  odLoadRxx.InitialDir := ExeDir;
 end;
 
 
-procedure TfmRXXEditor.SaveDialog1Show(Sender: TObject);
+procedure TfmRXXEditor.sdSaveRxxShow(Sender: TObject);
 begin
   //Win7 needs InitialDir to be set OnShow after Execute
-  SaveDialog1.InitialDir := ExtractFilePath(OpenDialog1.FileName);
+  sdSaveRxx.InitialDir := ExtractFilePath(odLoadRxx.FileName);
 end;
 
 
@@ -155,24 +155,24 @@ var
   RT: TRXType;
 begin
   //WinXP needs InitialDir to be set before Execute
-  OpenDialog1.Filter := 'RX, RXX packages (*.rx;*.rxx)|*.rxx;*.rx;';
+  odLoadRxx.Filter := 'RX, RXX packages (*.rx;*.rxx)|*.rxx;*.rx;';
   if DirectoryExists(ExeDir + 'data\sprites\') then
-    OpenDialog1.InitialDir := ExeDir + 'data\sprites\'
+    odLoadRxx.InitialDir := ExeDir + 'data\sprites\'
   else
-    OpenDialog1.InitialDir := ExeDir + 'data\';
+    odLoadRxx.InitialDir := ExeDir + 'data\';
 
-  OpenDialog1.Options := OpenDialog1.Options - [ofAllowMultiSelect];
-  if not OpenDialog1.Execute then Exit;
+  odLoadRxx.Options := odLoadRxx.Options - [ofAllowMultiSelect];
+  if not odLoadRxx.Execute then Exit;
 
   //GuiMain needs to know it's type to use special palette mappings
-  if SameText(ExtractFileName(OpenDialog1.FileName), 'guimain.rx') then
+  if SameText(ExtractFileName(odLoadRxx.FileName), 'guimain.rx') then
     RT := rxGuiMain
   else
-  if SameText(LowerCase(ExtractFileName(OpenDialog1.FileName)), 'units.rxx')
-    or SameText(LowerCase(ExtractFileName(OpenDialog1.FileName)), 'units_a.rxx') then
+  if SameText(LowerCase(ExtractFileName(odLoadRxx.FileName)), 'units.rxx')
+    or SameText(LowerCase(ExtractFileName(odLoadRxx.FileName)), 'units_a.rxx') then
     RT := rxUnits
   else
-  if SameText(LowerCase(ExtractFileName(OpenDialog1.FileName)), 'tileset.rxx') then
+  if SameText(LowerCase(ExtractFileName(odLoadRxx.FileName)), 'tileset.rxx') then
     RT := rxTiles
   else
     RT := rxTrees;
@@ -180,13 +180,13 @@ begin
   FreeAndNil(fSprites);
   fSprites := TKMSpritePackEdit.Create(RT, fPalettes);
 
-  Label1.Caption := ExtractFileName(OpenDialog1.FileName);
+  Label1.Caption := ExtractFileName(odLoadRxx.FileName);
 
-  if SameText(ExtractFileExt(OpenDialog1.FileName), '.rx') then
-    fSprites.LoadFromRXFile(OpenDialog1.FileName)
+  if SameText(ExtractFileExt(odLoadRxx.FileName), '.rx') then
+    fSprites.LoadFromRXFile(odLoadRxx.FileName)
   else
-  if SameText(ExtractFileExt(OpenDialog1.FileName), '.rxx') then
-    fSprites.LoadFromRXXFile(OpenDialog1.FileName);
+  if SameText(ExtractFileExt(odLoadRxx.FileName), '.rxx') then
+    fSprites.LoadFromRXXFile(odLoadRxx.FileName);
 
   btnSaveRXX.Enabled := fSprites.IsLoaded;
   btnAdd.Enabled := fSprites.IsLoaded;
@@ -200,14 +200,14 @@ var
   I: Integer;
 begin
   //WinXP needs InitialDir to be set before Execute
-  OpenDialog1.InitialDir := ExeDir;
-  OpenDialog1.Filter := 'Supported images (*.bmp;*.png)|*.bmp;*.png';
-  OpenDialog1.Options := OpenDialog1.Options + [ofAllowMultiSelect];
-  if not OpenDialog1.Execute then Exit;
+  odLoadRxx.InitialDir := ExeDir;
+  odLoadRxx.Filter := 'Supported images (*.bmp;*.png)|*.bmp;*.png';
+  odLoadRxx.Options := odLoadRxx.Options + [ofAllowMultiSelect];
+  if not odLoadRxx.Execute then Exit;
 
-  for I := 0 to OpenDialog1.Files.Count - 1 do
-    fSprites.AddImage(ExtractFilePath(OpenDialog1.Files[I]),
-                      ExtractFileName(OpenDialog1.Files[I]), fSprites.RXData.Count+1);
+  for I := 0 to odLoadRxx.Files.Count - 1 do
+    fSprites.AddImage(ExtractFilePath(odLoadRxx.Files[I]),
+                      ExtractFileName(odLoadRxx.Files[I]), fSprites.RXData.Count+1);
 
   UpdateList;
 end;
@@ -221,13 +221,13 @@ begin
   if id = 0 then Exit;
 
   //WinXP needs InitialDir to be set before Execute
-  OpenDialog1.InitialDir := ExeDir;
-  OpenDialog1.Filter := 'Supported images (*.png)|*.png';
-  OpenDialog1.Options := OpenDialog1.Options - [ofAllowMultiSelect];
-  if not OpenDialog1.Execute then Exit;
+  odLoadRxx.InitialDir := ExeDir;
+  odLoadRxx.Filter := 'Supported images (*.png)|*.png';
+  odLoadRxx.Options := odLoadRxx.Options - [ofAllowMultiSelect];
+  if not odLoadRxx.Execute then Exit;
 
-  fSprites.AddImage(ExtractFilePath(OpenDialog1.FileName),
-                    ExtractFileName(OpenDialog1.FileName), id);
+  fSprites.AddImage(ExtractFilePath(odLoadRxx.FileName),
+                    ExtractFileName(odLoadRxx.FileName), id);
 
   UpdateList;
 end;
@@ -252,21 +252,21 @@ var
 begin
   if lbSpritesList.SelCount = 1 then
   begin
-    SaveDialog1.InitialDir := ExeDir;
-    SaveDialog1.Filter := 'PNG image (*.png)|*.png';
-    SaveDialog1.Options := SaveDialog1.Options - [ofAllowMultiSelect];
-    if not SaveDialog1.Execute then Exit;
+    sdSaveRxx.InitialDir := ExeDir;
+    sdSaveRxx.Filter := 'PNG image (*.png)|*.png';
+    sdSaveRxx.Options := sdSaveRxx.Options - [ofAllowMultiSelect];
+    if not sdSaveRxx.Execute then Exit;
 
-    ImageExport(lbSpritesList.ItemIndex + 1, SaveDialog1.FileName);
+    ImageExport(lbSpritesList.ItemIndex + 1, sdSaveRxx.FileName);
   end else
   if lbSpritesList.SelCount > 1 then
   begin
-    SelectDirectoryDialog1.DefaultFolder := ExeDir;
-    if not SelectDirectoryDialog1.Execute then Exit;
+    sdSaveRxxFolder.DefaultFolder := ExeDir;
+    if not sdSaveRxxFolder.Execute then Exit;
 
     for I := 0 to lbSpritesList.Items.Count - 1 do
       if lbSpritesList.Selected[I] then
-        ImageExport(I+1, SelectDirectoryDialog1.FileName + '\' + IntToStr(I+1) + '.png');
+        ImageExport(I+1, sdSaveRxxFolder.FileName + '\' + IntToStr(I+1) + '.png');
   end;
 end;
 
@@ -286,11 +286,11 @@ end;
 
 procedure TfmRXXEditor.btnSaveRXXClick(Sender: TObject);
 begin
-  if not SaveDialog1.Execute then Exit;
+  if not sdSaveRxx.Execute then Exit;
   gLog.AddTime('Trimmed ' + IntToStr(fSprites.TrimSprites));
 
   // Always save as latest format for now. Later on we could allow format change in UI
-  fSprites.SaveToRXXFile(SaveDialog1.FileName, rxxTwo);
+  fSprites.SaveToRXXFile(sdSaveRxx.FileName, rxxTwo);
 end;
 
 

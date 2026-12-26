@@ -11,11 +11,9 @@ object fmRXXEditor: TfmRXXEditor
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  PixelsPerInch = 96
-  TextHeight = 14
+  TextHeight = 13
   object Label1: TLabel
     Left = 16
     Top = 48
@@ -87,7 +85,7 @@ object fmRXXEditor: TfmRXXEditor
     Top = 64
     Width = 209
     Height = 409
-    ItemHeight = 14
+    ItemHeight = 13
     MultiSelect = True
     TabOrder = 2
     OnClick = lbSpritesListClick
@@ -205,7 +203,7 @@ object fmRXXEditor: TfmRXXEditor
   object chbImageStretch: TCheckBox
     Left = 232
     Top = 232
-    Width = 89
+    Width = 97
     Height = 18
     Cursor = crHandPoint
     Caption = 'Draw stretched'
@@ -214,23 +212,23 @@ object fmRXXEditor: TfmRXXEditor
     TabOrder = 12
     OnClick = chbImageStretchClick
   end
-  object OpenDialog1: TOpenDialog
-    OnShow = OpenDialog1Show
+  object odLoadRxx: TOpenDialog
+    OnShow = odLoadRxxShow
     Filter = 'Supported images (*.bmp;*.png)|*.bmp;*.png'
     Options = [ofAllowMultiSelect, ofPathMustExist, ofFileMustExist, ofEnableSizing]
     Title = 'Select images'
     Left = 40
     Top = 80
   end
-  object SaveDialog1: TSaveDialog
-    OnShow = SaveDialog1Show
+  object sdSaveRxx: TSaveDialog
+    OnShow = sdSaveRxxShow
     DefaultExt = '*.rxx'
     Filter = 'RXX packages (*.rxx)|*.rxx'
     Options = [ofHideReadOnly, ofPathMustExist, ofEnableSizing]
     Left = 40
     Top = 136
   end
-  object SelectDirectoryDialog1: TFileOpenDialog
+  object sdSaveRxxFolder: TFileOpenDialog
     FavoriteLinks = <>
     FileTypes = <>
     OkButtonLabel = 'Select'
