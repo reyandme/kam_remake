@@ -192,12 +192,12 @@ begin
         // There are no overloaded interp sprites for rxGui
         if fRT <> rxGui then
         begin
-          path := fRxSetup.SourcePathInterp + IntToStr(Ord(fRT)+1) + '\';
+          path := fRxSetup.PathSourceInterpolated + IntToStr(Ord(fRT)+1) + '\';
           // Append interpolated sprites
           if DirectoryExists(path) then
           begin
             rxCount := spritePack.RXData.Count;
-            spritePack.OverloadRXDataFromFolder(fRxSetup.SourcePathInterp + IntToStr(Ord(fRT)+1) + '\', DoLog, False); // Shadows are already softened for interps
+            spritePack.OverloadRXDataFromFolder(fRxSetup.PathSourceInterpolated + IntToStr(Ord(fRT)+1) + '\', DoLog, False); // Shadows are already softened for interps
             DoLog(Format('Overload with interpolated sprites contains %d entries. Unique entries found in .rxa file: %d',
                               [spritePack.RXData.Count, spritePack.RXData.Count - rxCount]));
             if spritePack.RXData.Count = rxCount then

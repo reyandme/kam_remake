@@ -11,7 +11,7 @@ type
     //todo: PathToOriginalRx: string;
 
     SourcePathRX: string;
-    SourcePathInterp: string;
+    PathSourceInterpolated: string;
     PathDestination: string;
 
     PackToRXX: Boolean;
@@ -41,9 +41,9 @@ end;
 
 procedure TKMRXXPackerSetup.Prepare;
 begin
-  SourcePathRX := IncludeTrailingPathDelimiter(SourcePathRX);
-  SourcePathInterp := IncludeTrailingPathDelimiter(SourcePathInterp);
-  PathDestination := IncludeTrailingPathDelimiter(PathDestination);
+  SourcePathRX           := IncludeTrailingPathDelimiter(SourcePathRX);
+  PathSourceInterpolated := IncludeTrailingPathDelimiter(PathSourceInterpolated);
+  PathDestination        := IncludeTrailingPathDelimiter(PathDestination);
 end;
 
 

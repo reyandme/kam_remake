@@ -118,9 +118,9 @@ begin
     Exit;
   end;
 
-  if aRxSetup.PackToRXA and not DirectoryExists(aRxSetup.SourcePathInterp) then
+  if aRxSetup.PackToRXA and not DirectoryExists(aRxSetup.PathSourceInterpolated) then
   begin
-    fOnMessage('Cannot find "' + aRxSetup.SourcePathInterp + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
+    fOnMessage('Cannot find "' + aRxSetup.PathSourceInterpolated + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
     Exit;
   end;
 
