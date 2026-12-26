@@ -4,59 +4,64 @@ object RXXForm1: TRXXForm1
   BorderIcons = [biSystemMenu, biMinimize]
   BorderStyle = bsSingle
   Caption = 'RXX Packer'
-  ClientHeight = 417
-  ClientWidth = 705
+  ClientHeight = 441
+  ClientWidth = 695
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   Position = poDefault
   OnClose = FormClose
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  PixelsPerInch = 96
-  TextHeight = 14
+  TextHeight = 13
   object Label2: TLabel
     Left = 16
     Top = 16
-    Width = 130
+    Width = 74
     Height = 13
-    Caption = 'Source RX and sprites path'
+    Caption = 'Source RX path'
   end
   object Label3: TLabel
     Left = 16
-    Top = 296
+    Top = 328
     Width = 125
     Height = 13
     Caption = 'Destination RXX/RXA path'
   end
   object Label1: TLabel
     Left = 16
-    Top = 56
+    Top = 96
     Width = 154
     Height = 13
     Caption = 'Source interpolated sprites path'
   end
   object Label4: TLabel
     Left = 216
-    Top = 240
+    Top = 272
     Width = 54
     Height = 13
     Caption = 'RXX format'
   end
   object Label5: TLabel
     Left = 16
-    Top = 104
+    Top = 136
     Width = 27
     Height = 13
     Caption = 'Items'
   end
+  object Label6: TLabel
+    Left = 16
+    Top = 56
+    Width = 98
+    Height = 13
+    Caption = 'Remake sprites path'
+  end
   object btnPackRXX: TButton
     Left = 16
-    Top = 376
+    Top = 408
     Width = 257
     Height = 25
     Caption = 'Pack selected'
@@ -65,7 +70,7 @@ object RXXForm1: TRXXForm1
   end
   object ListBox1: TListBox
     Left = 16
-    Top = 120
+    Top = 152
     Width = 257
     Height = 113
     ItemHeight = 13
@@ -74,7 +79,7 @@ object RXXForm1: TRXXForm1
   end
   object btnUpdateList: TButton
     Left = 16
-    Top = 344
+    Top = 376
     Width = 257
     Height = 25
     Caption = 'Update List'
@@ -91,7 +96,7 @@ object RXXForm1: TRXXForm1
   end
   object chkPackToRXA: TCheckBox
     Left = 16
-    Top = 256
+    Top = 288
     Width = 129
     Height = 17
     Caption = 'Pack to RXA (HD anims)'
@@ -100,7 +105,7 @@ object RXXForm1: TRXXForm1
   end
   object chkPackToRXX: TCheckBox
     Left = 16
-    Top = 240
+    Top = 272
     Width = 113
     Height = 17
     Caption = 'Pack to RXX (classic)'
@@ -111,7 +116,7 @@ object RXXForm1: TRXXForm1
   end
   object edDestinationPath: TEdit
     Left = 16
-    Top = 312
+    Top = 344
     Width = 257
     Height = 21
     TabOrder = 6
@@ -126,7 +131,7 @@ object RXXForm1: TRXXForm1
   end
   object rbRXXFormat0: TRadioButton
     Left = 216
-    Top = 256
+    Top = 288
     Width = 49
     Height = 17
     Caption = 'RXX'
@@ -134,7 +139,7 @@ object RXXForm1: TRXXForm1
   end
   object rbRXXFormat1: TRadioButton
     Left = 216
-    Top = 272
+    Top = 304
     Width = 49
     Height = 17
     Caption = 'RXX1'
@@ -142,7 +147,7 @@ object RXXForm1: TRXXForm1
   end
   object rbRXXFormat2: TRadioButton
     Left = 216
-    Top = 288
+    Top = 320
     Width = 49
     Height = 17
     Caption = 'RXX2'
@@ -152,10 +157,18 @@ object RXXForm1: TRXXForm1
   end
   object edSourceInterpPath: TEdit
     Left = 16
-    Top = 72
+    Top = 112
     Width = 257
     Height = 21
     TabOrder = 10
+    OnChange = edSourceRxPathChange
+  end
+  object edRemakePath: TEdit
+    Left = 16
+    Top = 72
+    Width = 257
+    Height = 21
+    TabOrder = 12
     OnChange = edSourceRxPathChange
   end
 end

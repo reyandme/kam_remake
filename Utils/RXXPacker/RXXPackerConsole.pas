@@ -33,7 +33,8 @@ const
 class procedure TKMRXXPackerConsole.OutputInstructions;
 begin
   Writeln('Arguments:');
-  Writeln(' - srx %s - RX sprites source path');
+  Writeln(' - srx %s - Original RX sprites source path');
+  Writeln(' - srmk %s - Remake sprites source path');
   Writeln(' - sint %s - Interpolated sprites source path');
   Writeln(' - d %s - destination path');
   Writeln(' - rxa - pack to RXA files');
@@ -41,8 +42,8 @@ begin
   Writeln(' - %s - pack specific RX library (trees, houses, units, gui, guimain, tileset)');
   Writeln('');
   Writeln('Usage examples:');
-  Writeln(' - RxxPacker.exe srx "C:\kmr_sprites\" sint "C:\kmr_sprites_interp\" d "C:\kmr_sprites\out\" all');
-  Writeln(' - RxxPacker.exe srx "C:\kmr_sprites\" sint "C:\kmr_sprites_interp\" d "C:\kmr_sprites\out\" rxa trees units');
+  Writeln(' - RxxPacker.exe srx "C:\kmr_sprites\" srmk "C:\kam_remake\sprites" sint "C:\kmr_sprites_interp\" d "C:\kmr_sprites\out\" all');
+  Writeln(' - RxxPacker.exe srx "C:\kmr_sprites\" srmk "C:\kam_remake\sprites" sint "C:\kmr_sprites_interp\" d "C:\kmr_sprites\out\" rxa trees units');
 end;
 
 
@@ -69,10 +70,18 @@ begin
       if LowerCase(params[I]) = 'srx' then
         if I < params.Count - 1 then
         begin
-          Result.PathSourceOriginalAndRemake := params[I+1];
+          Result.PathSourceOriginal := params[I+1];
           params[I+1] := ''; // Make sure we dont parse it as some other key
         end else
-          raise Exception.Create('Source RX sprites path ("srx") not specified');
+          raise Exception.Create('Original RX sprites path ("srx") not specified');
+
+      if LowerCase(params[I]) = 'srmk' then
+        if I < params.Count - 1 then
+        begin
+          Result.PathSourceRemake := params[I+1];
+          params[I+1] := ''; // Make sure we dont parse it as some other key
+        end else
+          raise Exception.Create('Remake sprites path ("srmk") not specified');
 
       if LowerCase(params[I]) = 'sint' then
         if I < params.Count - 1 then

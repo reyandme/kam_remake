@@ -8,9 +8,8 @@ uses
 type
   TKMRXXPackerSetup = record
   public
-    //todo: PathToOriginalRx: string;
-
-    PathSourceOriginalAndRemake: string;
+    PathSourceOriginal: string;
+    PathSourceRemake: string;
     PathSourceInterpolated: string;
     PathDestination: string;
 
@@ -41,12 +40,16 @@ end;
 
 procedure TKMRXXPackerSetup.Prepare;
 begin
-  PathSourceOriginalAndRemake := IncludeTrailingPathDelimiter(PathSourceOriginalAndRemake);
-  PathSourceInterpolated      := IncludeTrailingPathDelimiter(PathSourceInterpolated);
-  PathDestination             := IncludeTrailingPathDelimiter(PathDestination);
+  PathSourceOriginal      := IncludeTrailingPathDelimiter(PathSourceOriginal);
+  PathSourceRemake        := IncludeTrailingPathDelimiter(PathSourceRemake);
+  PathSourceInterpolated  := IncludeTrailingPathDelimiter(PathSourceInterpolated);
+  PathDestination         := IncludeTrailingPathDelimiter(PathDestination);
 
-  if not DirectoryExists(PathSourceOriginalAndRemake) then
-    raise Exception.Create('Cannot find "' + PathSourceOriginalAndRemake + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
+  if not DirectoryExists(PathSourceOriginal) then
+    raise Exception.Create('Cannot find "' + PathSourceOriginal + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
+
+  if not DirectoryExists(PathSourceRemake) then
+    raise Exception.Create('Cannot find "' + PathSourceRemake + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');
 
   if PackToRXA and not DirectoryExists(PathSourceInterpolated) then
     raise Exception.Create('Cannot find "' + PathSourceInterpolated + '" folder.' + sLineBreak + 'Please make sure this folder exists and has data.');

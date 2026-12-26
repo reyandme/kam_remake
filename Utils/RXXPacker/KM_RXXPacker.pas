@@ -65,7 +65,7 @@ begin
     // Load base sprites from original KaM RX packages
     if fRT <> rxTiles then
     begin
-      var rxPath := fRxSetup.PathSourceOriginalAndRemake + RX_INFO[fRT].FileName + '.rx';
+      var rxPath := fRxSetup.PathSourceOriginal + RX_INFO[fRT].FileName + '.rx';
 
       if not FileExists(rxPath) then
         raise Exception.Create('Cannot find "' + rxPath + '" file.');
@@ -75,16 +75,16 @@ begin
       DoLog('RX contains ' + IntToStr(spritePack.RXData.Count) + ' entries');
 
       // Overload (something we dont need in RXXPacker, cos all the custom sprites are in other folders)
-      spritePack.OverloadRXDataFromFolder(fRxSetup.PathSourceOriginalAndRemake, DoLog, False); // Do not soften shadows, it will be done later on
+      spritePack.OverloadRXDataFromFolder(fRxSetup.PathSourceRemake, DoLog, False); // Do not soften shadows, it will be done later on
       DoLog('With overload contains ' + IntToStr(spritePack.RXData.Count) + ' entries');
 
       var trimmedAmount := spritePack.TrimSprites;
       DoLog('  trimmed ' + IntToStr(trimmedAmount) + ' bytes');
     end
     else
-      if DirectoryExists(fRxSetup.PathSourceOriginalAndRemake) then
+      if DirectoryExists(fRxSetup.PathSourceRemake) then
       begin
-        spritePack.OverloadRXDataFromFolder(fRxSetup.PathSourceOriginalAndRemake, DoLog);
+        spritePack.OverloadRXDataFromFolder(fRxSetup.PathSourceRemake, DoLog);
         DoLog('Overload contains ' + IntToStr(spritePack.RXData.Count) + ' entries');
         if spritePack.RXData.Count = 0 then
           DoLog('WARNING: no RX sprites were found!');
