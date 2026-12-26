@@ -151,7 +151,7 @@ begin
   for I := 0 to gTerrain.MapY - 1 do
     FillChar(fAreaTilesLand[I,0], SizeOf(fAreaTilesLand[I,0]) * Length(fAreaTilesLand[I]), #0);
 
-  TKMAreaData(fAreaData).SetDataArray(fAreaTilesLand);
+  (fAreaData as TKMAreaData).SetDataArray(fAreaTilesLand); // Not a hard cast: FPC would not turn the interface into the object
   fMarchingSquares.SetData(fAreaData as IKMData2D<Boolean>, gTerrain.MapX + 1, gTerrain.MapY + 1);
   fBorderPoints.Clear;
 end;
