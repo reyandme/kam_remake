@@ -53,31 +53,19 @@ end;
 
 
 procedure TKMRXXPacker.Pack;
-var
-  tick: Cardinal;
-  rxPath: string;
-  deathAnimProcessed: TList<Integer>;
-  spritePack: TKMSpritePackEdit;
-  trimmedAmount: Cardinal;
-  step, spriteID, rxCount: Integer;
-  resHouses: TKMResHouses;
-  resUnits: TKMResUnits;
-  UT: TKMUnitType;
-  dir: TKMDirection;
-  path: string;
 begin
-  tick := GetTickCount;
+  var tick := GetTickCount;
   DoLog('Packing ...');
 
   //ruCustom sprite packs do not have a main RXX file so don't need packing
   if RX_INFO[fRT].Usage = ruCustom then Exit;
 
-  rxPath := fRxSetup.PathSourceOriginalAndRemake + RX_INFO[fRT].FileName + '.rx';
+  var rxPath := fRxSetup.PathSourceOriginalAndRemake + RX_INFO[fRT].FileName + '.rx';
 
   if (fRT <> rxTiles) and not FileExists(rxPath) then
     raise Exception.Create('Cannot find "' + rxPath + '" file.' + sLineBreak + 'Please copy the file from your KaM\data\gfx\res\ folder.');
 
-  spritePack := TKMSpritePackEdit.Create(fRT, fPalettes);
+  var spritePack := TKMSpritePackEdit.Create(fRT, fPalettes);
   try
     // Load base sprites from original KaM RX packages
     if fRT <> rxTiles then
@@ -90,7 +78,7 @@ begin
       spritePack.OverloadRXDataFromFolder(fRxSetup.PathSourceOriginalAndRemake, DoLog, False); // Do not soften shadows, it will be done later on
       DoLog('With overload contains ' + IntToStr(spritePack.RXData.Count) + ' entries');
 
-      trimmedAmount := spritePack.TrimSprites;
+      var trimmedAmount := spritePack.TrimSprites;
       DoLog('  trimmed ' + IntToStr(trimmedAmount) + ' bytes');
     end
     else
@@ -107,7 +95,7 @@ begin
     if fRT = rxHouses then
     begin
       DoLog('Pre-processing houses');
-      resHouses := TKMResHouses.Create;
+      var resHouses := TKMResHouses.Create;
       spritePack.AdjoinHouseMasks(resHouses);
       spritePack.GrowHouseMasks(resHouses);
       spritePack.RemoveSnowHouseShadows(resHouses);
@@ -149,14 +137,14 @@ begin
         DoLog('Alpha shadows for units');
         spritePack.SoftenShadowsRange(6251, 6322, False); // Smooth thought bubbles
 
-        resUnits := TKMResUnits.Create; // Smooth all death animations for all units
-        deathAnimProcessed := TList<Integer>.Create; // We need to remember which ones we've done because units reuse them
+        var resUnits := TKMResUnits.Create; // Smooth all death animations for all units
+        var deathAnimProcessed := TList<Integer>.Create; // We need to remember which ones we've done because units reuse them
         try
-          for UT := HUMANS_MIN to HUMANS_MAX do
-          for dir := dirN to dirNW do
-          for step := 1 to 30 do
+          for var UT := HUMANS_MIN to HUMANS_MAX do
+          for var dir := dirN to dirNW do
+          for var step := 1 to 30 do
           begin
-            spriteID := resUnits[UT].UnitAnim[uaDie,dir].Step[step]+1; //Sprites in units.dat are 0 indexed
+            var spriteID := resUnits[UT].UnitAnim[uaDie,dir].Step[step]+1; //Sprites in units.dat are 0 indexed
             if (spriteID > 0)
             and not deathAnimProcessed.Contains(spriteID) then
             begin
@@ -192,19 +180,22 @@ begin
         // There are no overloaded interp sprites for rxGui
         if fRT <> rxGui then
         begin
-          path := fRxSetup.PathSourceInterpolated + IntToStr(Ord(fRT)+1) + '\';
+          var patPack := fRxSetup.PathSourceInterpolated + IntToStr(Ord(fRT) + 1) + '\';
+
           // Append interpolated sprites
-          if DirectoryExists(path) then
+          if DirectoryExists(patPack) then
           begin
-            rxCount := spritePack.RXData.Count;
-            spritePack.OverloadRXDataFromFolder(fRxSetup.PathSourceInterpolated + IntToStr(Ord(fRT)+1) + '\', DoLog, False); // Shadows are already softened for interps
+            var rxCount := spritePack.RXData.Count;
+
+            spritePack.OverloadRXDataFromFolder(patPack, DoLog, False); // Shadows are already softened for interpolated sprites
+
             DoLog(Format('Overload with interpolated sprites contains %d entries. Unique entries found in .rxa file: %d',
                               [spritePack.RXData.Count, spritePack.RXData.Count - rxCount]));
             if spritePack.RXData.Count = rxCount then
-              DoLog('WARNING: No RXA sprites were found at ' + path);
+              DoLog('WARNING: No RXA sprites were found at ' + patPack);
           end
           else
-            DoLog('WARNING: Directory of RXA sprites does not exist: ' + path);
+            DoLog('WARNING: Directory of RXA sprites does not exist: ' + patPack);
         end;
 
         DoLog('Saving RXA');
