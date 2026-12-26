@@ -41,11 +41,23 @@ interface
 { Not all the following types are defined in os_types.h; some are an aid
   for header conversion }
 
+{$IFDEF FPC}
+uses
+  ctypes;
+{$ENDIF}
+
 type
-  size_t         = cardinal;
   int            = integer;
+  {$IFDEF FPC}
+  // C long and size_t are 8 bytes on 64-bit Unix. With 4 bytes OggVorbis_File is too small and the library writes past it
+  size_t         = csize_t;
+  long           = clong;
+  unsigned_long  = culong;
+  {$ELSE}
+  size_t         = cardinal;
   long           = integer;
   unsigned_long  = cardinal;
+  {$ENDIF}
   float          = single;
   signed_char    = shortint;
 
