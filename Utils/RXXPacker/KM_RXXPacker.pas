@@ -63,7 +63,7 @@ begin
   var rxPath := fRxSetup.PathSourceOriginalAndRemake + RX_INFO[fRT].FileName + '.rx';
 
   if (fRT <> rxTiles) and not FileExists(rxPath) then
-    raise Exception.Create('Cannot find "' + rxPath + '" file.' + sLineBreak + 'Please copy the file from your KaM\data\gfx\res\ folder.');
+    raise Exception.Create('Cannot find "' + rxPath + '" file.');
 
   var spritePack := TKMSpritePackEdit.Create(fRT, fPalettes);
   try
