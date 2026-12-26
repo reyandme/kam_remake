@@ -60,16 +60,16 @@ begin
   //ruCustom sprite packs do not have a main RXX file so don't need packing
   if RX_INFO[fRT].Usage = ruCustom then Exit;
 
-  var rxPath := fRxSetup.PathSourceOriginalAndRemake + RX_INFO[fRT].FileName + '.rx';
-
-  if (fRT <> rxTiles) and not FileExists(rxPath) then
-    raise Exception.Create('Cannot find "' + rxPath + '" file.');
-
   var spritePack := TKMSpritePackEdit.Create(fRT, fPalettes);
   try
     // Load base sprites from original KaM RX packages
     if fRT <> rxTiles then
     begin
+      var rxPath := fRxSetup.PathSourceOriginalAndRemake + RX_INFO[fRT].FileName + '.rx';
+
+      if not FileExists(rxPath) then
+        raise Exception.Create('Cannot find "' + rxPath + '" file.');
+
       // Load base RX
       spritePack.LoadFromRXFile(rxPath);
       DoLog('RX contains ' + IntToStr(spritePack.RXData.Count) + ' entries');
