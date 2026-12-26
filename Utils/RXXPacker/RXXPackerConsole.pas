@@ -8,8 +8,6 @@ uses
 
 type
   TKMRXXPackerConsole = class
-  private class var
-    fParams: TStringList;
   private
     class procedure OutputInstructions;
     class function ParseArguments: TKMRXXPackerSetup;
@@ -57,48 +55,53 @@ begin
 
   Writeln('Supplied arguments:');
 
-  // Take in all params for simpler parsing down below
-  for I := 1 to ParamCount do
-  begin
-    Writeln(' - ' + ParamStr(I));
-    fParams.Append(ParamStr(I));
-  end;
+  var params := TStringList.Create;
+  try
+    // Take in all params for simpler parsing down below
+    for I := 1 to ParamCount do
+    begin
+      Writeln(' - ' + ParamStr(I));
+      params.Append(ParamStr(I));
+    end;
 
-  for I := 0 to fParams.Count - 1 do
-  begin
-    if LowerCase(fParams[I]) = 'srx' then
-      if I < fParams.Count - 1 then
-      begin
-        Result.SourcePathRX := fParams[I+1];
-        fParams[I+1] := ''; // Make sure we dont parse it as some other key
-      end else
-        raise Exception.Create('Source RX sprites path ("srx") not specified');
+    for I := 0 to params.Count - 1 do
+    begin
+      if LowerCase(params[I]) = 'srx' then
+        if I < params.Count - 1 then
+        begin
+          Result.SourcePathRX := params[I+1];
+          params[I+1] := ''; // Make sure we dont parse it as some other key
+        end else
+          raise Exception.Create('Source RX sprites path ("srx") not specified');
 
-    if LowerCase(fParams[I]) = 'sint' then
-      if I < fParams.Count - 1 then
-      begin
-        Result.SourcePathInterp := fParams[I+1];
-        fParams[I+1] := ''; // Make sure we dont parse it as some other key
-      end else
-        raise Exception.Create('Source interpolated sprites path ("sint") not specified');
+      if LowerCase(params[I]) = 'sint' then
+        if I < params.Count - 1 then
+        begin
+          Result.SourcePathInterp := params[I+1];
+          params[I+1] := ''; // Make sure we dont parse it as some other key
+        end else
+          raise Exception.Create('Source interpolated sprites path ("sint") not specified');
 
-    if LowerCase(fParams[I]) = 'd' then
-      if I < fParams.Count - 1 then
-      begin
-        Result.DestinationPath := fParams[I+1];
-        fParams[I+1] := ''; // Make sure we dont parse it as some other key
-      end else
-        raise Exception.Create('Destination path ("d") not specified');
+      if LowerCase(params[I]) = 'd' then
+        if I < params.Count - 1 then
+        begin
+          Result.DestinationPath := params[I+1];
+          params[I+1] := ''; // Make sure we dont parse it as some other key
+        end else
+          raise Exception.Create('Destination path ("d") not specified');
 
-    if LowerCase(fParams[I]) = 'rxa' then
-      Result.PackToRXA := True;
+      if LowerCase(params[I]) = 'rxa' then
+        Result.PackToRXA := True;
 
-    for rxType := Low(TRXType) to High(TRXType) do
-    if LowerCase(fParams[I]) = 'all' then
-      Result.RxSet := RXX_TO_PACK
-    else
-    if LowerCase(fParams[I]) = LowerCase(RX_INFO[rxType].FileName) then
-      Result.RxSet := Result.RxSet + [rxType];
+      for rxType := Low(TRXType) to High(TRXType) do
+      if LowerCase(params[I]) = 'all' then
+        Result.RxSet := RXX_TO_PACK
+      else
+      if LowerCase(params[I]) = LowerCase(RX_INFO[rxType].FileName) then
+        Result.RxSet := Result.RxSet + [rxType];
+    end;
+  finally
+    params.Free;
   end;
 end;
 
@@ -133,17 +136,16 @@ begin
   Writeln('KaM Remake RXX Packer');
   Writeln('');
 
-  fParams := TStringList.Create;
+  if ParamCount = 0 then
+  begin
+    OutputInstructions;
+    Exit;
+  end;
+
   try
     var rxSetup := ParseArguments;
 
     rxSetup.Prepare;
-
-    if fParams.Count = 0 then
-    begin
-      OutputInstructions;
-      Exit;
-    end;
 
     Pack(rxSetup);
   except
