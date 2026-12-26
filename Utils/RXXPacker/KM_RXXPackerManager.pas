@@ -71,7 +71,7 @@ procedure TKMRXXPackerManager.PackAsync(aRxSetup: TKMRXXPackerSetup);
 
         fOnMessage('Creating thread for ' + RX_INFO[aRT].FileName);
 
-        var rxxPacker := TKMRXXPacker.Create(aRT, aRxSetup.SourcePathRX, aRxSetup.SourcePathInterp, aRxSetup.DestinationPath, aRxSetup.PackToRXX, aRxSetup.PackToRXA, aRxSetup.RXXFormat, fPalettes, DoLog);
+        var rxxPacker := TKMRXXPacker.Create(aRT, aRxSetup, fPalettes, DoLog);
         rxxPacker.Pack;
         rxxPacker.Free;
       end);
@@ -103,7 +103,7 @@ begin
   for var I := Low(TRXType) to High(TRXType) do
   if I in aRxSetup.RxSet then
   begin
-    var rxxPacker := TKMRXXPacker.Create(I, aRxSetup.SourcePathRX, aRxSetup.SourcePathInterp, aRxSetup.DestinationPath, aRxSetup.PackToRXX, aRxSetup.PackToRXA, aRxSetup.RXXFormat, fPalettes, DoLog);
+    var rxxPacker := TKMRXXPacker.Create(I, aRxSetup, fPalettes, DoLog);
     rxxPacker.Pack;
     rxxPacker.Free;
   end;
