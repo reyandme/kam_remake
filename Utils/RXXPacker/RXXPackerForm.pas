@@ -182,9 +182,9 @@ begin
 
   ini := TINIFile.Create(fSettingsPath);
   try
-    edSourceRxPath.Text     := ini.ReadString('SETTINGS',  'SourceRxPath', '..\..\SpriteResource\');
-    edSourceInterpPath.Text := ini.ReadString('SETTINGS',  'SourceInterpPath', '..\..\SpriteInterp\Output\');
-    edDestinationPath.Text  := ini.ReadString('SETTINGS',  'DestinationPath', '..\..\data\Sprites\');
+    edSourceRxPath.Text     := ini.ReadString('SETTINGS',  'SourceRxPath',      '..\..\SpriteResource\');
+    edSourceInterpPath.Text := ini.ReadString('SETTINGS',  'SourceInterpPath',  '..\..\SpriteInterp\Output\');
+    edDestinationPath.Text  := ini.ReadString('SETTINGS',  'DestinationPath',   '..\..\data\Sprites\');
     chkPackToRXX.Checked    := ini.ReadBool  ('SETTINGS',  'PackToRXX', True);
     chkPackToRXA.Checked    := ini.ReadBool  ('SETTINGS',  'PackToRXA', False);
   finally
@@ -227,7 +227,7 @@ begin
   var rxSetup := TKMRXXPackerSetup.NewDefault;
   rxSetup.SourcePathRX      := edSourceRxPath.Text;
   rxSetup.SourcePathInterp  := edSourceInterpPath.Text;
-  rxSetup.DestinationPath   := edDestinationPath.Text;
+  rxSetup.PathDestination   := edDestinationPath.Text;
   rxSetup.PackToRXX         := chkPackToRXX.Checked;
   rxSetup.PackToRXA         := chkPackToRXA.Checked;
   if rbRXXFormat0.Checked then rxSetup.RXXFormat := rxxZero;

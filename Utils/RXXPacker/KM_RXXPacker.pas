@@ -131,7 +131,7 @@ begin
     if fRxSetup.PackToRXX then
     begin
       DoLog('Saving RXX');
-      spritePack.SaveToRXXFile(fRxSetup.DestinationPath + RX_INFO[fRT].FileName + '.rxx', fRxSetup.RXXFormat);
+      spritePack.SaveToRXXFile(fRxSetup.PathDestination + RX_INFO[fRT].FileName + '.rxx', fRxSetup.RXXFormat);
     end;
 
     // Generate alpha shadows for the following sprite packs
@@ -184,7 +184,7 @@ begin
       if fRxSetup.PackToRXX then
       begin
         DoLog('Saving _a.RXX');
-        spritePack.SaveToRXXFile(fRxSetup.DestinationPath + RX_INFO[fRT].FileName + '_a.rxx', fRxSetup.RXXFormat);
+        spritePack.SaveToRXXFile(fRxSetup.PathDestination + RX_INFO[fRT].FileName + '_a.rxx', fRxSetup.RXXFormat);
       end;
 
       if fRxSetup.PackToRXA then
@@ -208,7 +208,7 @@ begin
         end;
 
         DoLog('Saving RXA');
-        spritePack.SaveToRXAFile(fRxSetup.DestinationPath + RX_INFO[fRT].FileName + '.rxa', fRxSetup.RXXFormat);
+        spritePack.SaveToRXAFile(fRxSetup.PathDestination + RX_INFO[fRT].FileName + '.rxa', fRxSetup.RXXFormat);
       end;
     end;
   finally

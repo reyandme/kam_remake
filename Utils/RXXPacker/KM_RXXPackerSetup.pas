@@ -8,9 +8,12 @@ uses
 type
   TKMRXXPackerSetup = record
   public
+    //todo: PathToOriginalRx: string;
+
     SourcePathRX: string;
     SourcePathInterp: string;
-    DestinationPath: string;
+    PathDestination: string;
+
     PackToRXX: Boolean;
     PackToRXA: Boolean;
     RXXFormat: TKMRXXFormat;
@@ -40,7 +43,8 @@ procedure TKMRXXPackerSetup.Prepare;
 begin
   SourcePathRX := IncludeTrailingPathDelimiter(SourcePathRX);
   SourcePathInterp := IncludeTrailingPathDelimiter(SourcePathInterp);
-  DestinationPath := IncludeTrailingPathDelimiter(DestinationPath);
+  PathDestination := IncludeTrailingPathDelimiter(PathDestination);
 end;
+
 
 end.

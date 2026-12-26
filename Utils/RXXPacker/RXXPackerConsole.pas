@@ -85,7 +85,7 @@ begin
       if LowerCase(params[I]) = 'd' then
         if I < params.Count - 1 then
         begin
-          Result.DestinationPath := params[I+1];
+          Result.PathDestination := params[I+1];
           params[I+1] := ''; // Make sure we dont parse it as some other key
         end else
           raise Exception.Create('Destination path ("d") not specified');
