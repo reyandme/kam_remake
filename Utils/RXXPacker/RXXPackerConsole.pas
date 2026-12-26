@@ -69,7 +69,7 @@ begin
       if LowerCase(params[I]) = 'srx' then
         if I < params.Count - 1 then
         begin
-          Result.SourcePathRX := params[I+1];
+          Result.PathSourceOriginalAndRemake := params[I+1];
           params[I+1] := ''; // Make sure we dont parse it as some other key
         end else
           raise Exception.Create('Source RX sprites path ("srx") not specified');

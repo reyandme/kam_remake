@@ -225,11 +225,11 @@ begin
   rbRXXFormat2.Enabled := False;
 
   var rxSetup := TKMRXXPackerSetup.NewDefault;
-  rxSetup.SourcePathRX            := edSourceRxPath.Text;
-  rxSetup.PathSourceInterpolated  := edSourceInterpPath.Text;
-  rxSetup.PathDestination         := edDestinationPath.Text;
-  rxSetup.PackToRXX               := chkPackToRXX.Checked;
-  rxSetup.PackToRXA               := chkPackToRXA.Checked;
+  rxSetup.PathSourceOriginalAndRemake := edSourceRxPath.Text;
+  rxSetup.PathSourceInterpolated      := edSourceInterpPath.Text;
+  rxSetup.PathDestination             := edDestinationPath.Text;
+  rxSetup.PackToRXX                   := chkPackToRXX.Checked;
+  rxSetup.PackToRXA                   := chkPackToRXA.Checked;
   if rbRXXFormat0.Checked then rxSetup.RXXFormat := rxxZero;
   if rbRXXFormat1.Checked then rxSetup.RXXFormat := rxxOne;
   if rbRXXFormat2.Checked then rxSetup.RXXFormat := rxxTwo;

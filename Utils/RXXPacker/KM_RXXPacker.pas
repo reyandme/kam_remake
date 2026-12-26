@@ -72,7 +72,7 @@ begin
   //ruCustom sprite packs do not have a main RXX file so don't need packing
   if RX_INFO[fRT].Usage = ruCustom then Exit;
 
-  rxPath := fRxSetup.SourcePathRX + RX_INFO[fRT].FileName + '.rx';
+  rxPath := fRxSetup.PathSourceOriginalAndRemake + RX_INFO[fRT].FileName + '.rx';
 
   if (fRT <> rxTiles) and not FileExists(rxPath) then
     raise Exception.Create('Cannot find "' + rxPath + '" file.' + sLineBreak + 'Please copy the file from your KaM\data\gfx\res\ folder.');
@@ -87,16 +87,16 @@ begin
       DoLog('RX contains ' + IntToStr(spritePack.RXData.Count) + ' entries');
 
       // Overload (something we dont need in RXXPacker, cos all the custom sprites are in other folders)
-      spritePack.OverloadRXDataFromFolder(fRxSetup.SourcePathRX, DoLog, False); // Do not soften shadows, it will be done later on
+      spritePack.OverloadRXDataFromFolder(fRxSetup.PathSourceOriginalAndRemake, DoLog, False); // Do not soften shadows, it will be done later on
       DoLog('With overload contains ' + IntToStr(spritePack.RXData.Count) + ' entries');
 
       trimmedAmount := spritePack.TrimSprites;
       DoLog('  trimmed ' + IntToStr(trimmedAmount) + ' bytes');
     end
     else
-      if DirectoryExists(fRxSetup.SourcePathRX) then
+      if DirectoryExists(fRxSetup.PathSourceOriginalAndRemake) then
       begin
-        spritePack.OverloadRXDataFromFolder(fRxSetup.SourcePathRX, DoLog);
+        spritePack.OverloadRXDataFromFolder(fRxSetup.PathSourceOriginalAndRemake, DoLog);
         DoLog('Overload contains ' + IntToStr(spritePack.RXData.Count) + ' entries');
         if spritePack.RXData.Count = 0 then
           DoLog('WARNING: no RX sprites were found!');

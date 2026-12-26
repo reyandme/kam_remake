@@ -10,7 +10,7 @@ type
   public
     //todo: PathToOriginalRx: string;
 
-    SourcePathRX: string;
+    PathSourceOriginalAndRemake: string;
     PathSourceInterpolated: string;
     PathDestination: string;
 
@@ -41,9 +41,9 @@ end;
 
 procedure TKMRXXPackerSetup.Prepare;
 begin
-  SourcePathRX           := IncludeTrailingPathDelimiter(SourcePathRX);
-  PathSourceInterpolated := IncludeTrailingPathDelimiter(PathSourceInterpolated);
-  PathDestination        := IncludeTrailingPathDelimiter(PathDestination);
+  PathSourceOriginalAndRemake := IncludeTrailingPathDelimiter(PathSourceOriginalAndRemake);
+  PathSourceInterpolated      := IncludeTrailingPathDelimiter(PathSourceInterpolated);
+  PathDestination             := IncludeTrailingPathDelimiter(PathDestination);
 end;
 
 
