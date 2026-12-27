@@ -2,9 +2,8 @@ unit KM_MapsScanner;
 {$I KaM_Remake.inc}
 interface
 uses
-  Classes, SyncObjs,
-  KM_MapInfo, KM_MapTypes,
-  KM_CommonTypes, KM_CommonClasses, KM_Defaults, KM_Pics, KM_ResTexts, KM_Points;
+  Classes,
+  KM_MapInfo, KM_MapTypes;
 
 
 type
@@ -41,13 +40,8 @@ type
 
 implementation
 uses
-  SysUtils, StrUtils, TypInfo, Math,
-  KromUtils,
-  KM_GameSettings, KM_FileIO,
-  KM_MissionScript_Info, KM_Maps,
-  KM_ScriptPreProcessor, KM_ScriptFilesCollection,
-  KM_ResLocales, KM_ResTypes,
-  KM_CommonUtils, KM_Log, KM_MapUtils, KM_Utils;
+  SysUtils,
+  KM_Defaults, KM_Log, KM_Maps;
 
 
 { TTCustomMapsScanner }
