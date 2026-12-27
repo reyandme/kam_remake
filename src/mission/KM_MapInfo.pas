@@ -383,22 +383,21 @@ end;
 
 
 procedure TKMMapInfo.AddGoal(aGoalType: TKMGoalType; aPlayer: TKMHandID; aCondition: TKMGoalCondition; aStatus: TKMGoalStatus; aPlayerIndex: TKMHandID);
-var
-  G: TKMMapGoalInfo;
 begin
-  G.Cond := aCondition;
-  G.Play := aPlayerIndex;
-  G.Stat := aStatus;
+  var newGoal := default(TKMMapGoalInfo);
+  newGoal.Cond := aCondition;
+  newGoal.Play := aPlayerIndex;
+  newGoal.Stat := aStatus;
 
   case aGoalType of
     gltVictory: begin
                   SetLength(GoalsVictory[aPlayer], GoalsVictoryCount[aPlayer] + 1);
-                  GoalsVictory[aPlayer, GoalsVictoryCount[aPlayer]] := G;
+                  GoalsVictory[aPlayer, GoalsVictoryCount[aPlayer]] := newGoal;
                   Inc(GoalsVictoryCount[aPlayer]);
                 end;
     gltSurvive: begin
                   SetLength(GoalsSurvive[aPlayer], GoalsSurviveCount[aPlayer] + 1);
-                  GoalsSurvive[aPlayer, GoalsSurviveCount[aPlayer]] := G;
+                  GoalsSurvive[aPlayer, GoalsSurviveCount[aPlayer]] := newGoal;
                   Inc(GoalsSurviveCount[aPlayer]);
                 end;
   end;
@@ -729,7 +728,8 @@ end;
 function TKMMapInfo.HumanPlayerCountMP: Byte;
 begin
   Result := HumanPlayerCount;
-  //Enforce MP limit
+
+  // Enforce MP limit
   if Result > MAX_LOBBY_PLAYERS then
     Result := MAX_LOBBY_PLAYERS;
 end;
@@ -751,7 +751,7 @@ end;
 function TKMMapInfo.IsFilenameEndMatchHash: Boolean;
 begin
   Result := (Length(fName) > 9)
-    and (fName[Length(Name)-8] = '_')
+    and (fName[Length(Name) - 8] = '_')
     and (IntToHex(fCRC, 8) = RightStr(fName, 8));
 end;
 
@@ -993,7 +993,6 @@ begin
   ForceDirectories(ExtractFilePath(aFilePath));
 
   SL := TStringList.Create;
-
   try
     if Author <> '' then
       WriteLine('Author', Author);

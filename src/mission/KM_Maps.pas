@@ -268,7 +268,6 @@ var
       else if not A.IsFavourite and B.IsFavourite then
         Result := True
     end;
-
   end;
 
   procedure MergeSort(aLeft, aRight: Integer);
@@ -276,9 +275,9 @@ var
     middle, I, J, ind1, ind2: integer;
   begin
     if aRight <= aLeft then
-      exit;
+      Exit;
 
-    middle := (aLeft+aRight) div 2;
+    middle := (aLeft + aRight) div 2;
     MergeSort(aLeft, middle);
     Inc(middle);
     MergeSort(middle, aRight);
@@ -337,7 +336,7 @@ end;
 
 procedure TKMapsCollection.TerminateScan;
 begin
-  if (fScanner <> nil) then
+  if fScanner <> nil then
   begin
     fScanner.Terminate;
     fScanner.WaitFor;
