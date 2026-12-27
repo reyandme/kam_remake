@@ -506,21 +506,20 @@ begin
     while (fFreeWorkersCnt > 0) do
     begin
       ClosestDist := High(Integer);
-      for L := K to High(fBuildNodes) do
-        if (fBuildNodes[K].Priority = fBuildNodes[L].Priority) AND (fBuildNodes[L].Active) then
+      L := K; // Not a for loop: when it runs to its end FPC leaves the last node in L, not the one after it, and "K := L" would never get any further
+      while (L <= High(fBuildNodes)) AND (fBuildNodes[K].Priority = fBuildNodes[L].Priority) AND (fBuildNodes[L].Active) do
+      begin
+        if (fBuildNodes[L].RequiredWorkers > 0) then
         begin
-          if (fBuildNodes[L].RequiredWorkers > 0) then
+          Dist := KMDistanceAbs(WorkersPos[fFreeWorkersCnt - 1], fBuildNodes[L].CenterPoint);
+          if (Dist < ClosestDist) then
           begin
-            Dist := KMDistanceAbs(WorkersPos[fFreeWorkersCnt - 1], fBuildNodes[L].CenterPoint);
-            if (Dist < ClosestDist) then
-            begin
-              ClosestDist := Dist;
-              ClosestIdx := L;
-            end;
+            ClosestDist := Dist;
+            ClosestIdx := L;
           end;
-        end
-        else
-          break;
+        end;
+        Inc(L);
+      end;
       if (ClosestDist <> High(Integer)) then
       begin
         fFreeWorkersCnt := fFreeWorkersCnt - 1;
