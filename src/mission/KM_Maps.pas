@@ -1596,7 +1596,7 @@ end;
 
 procedure TKMapsCollection.RenameMap(aIndex: Integer; const aName: UnicodeString);
 begin
-  MoveMap(aIndex, aName, fMaps[aIndex].fKind);
+  MoveMap(aIndex, aName, fMaps[aIndex].Kind);
 end;
 
 
