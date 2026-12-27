@@ -95,21 +95,6 @@ begin
 end;
 
 
-function TKMapsCollection.Contains(const aNewName: UnicodeString): Boolean;
-var
-  I: Integer;
-begin
-  Result := False;
-
-  for I := 0 to fCount - 1 do
-    if LowerCase(fMaps[I].Name) = LowerCase(aNewName) then
-    begin
-      Result := True;
-      Exit;
-    end;
-end;
-
-
 constructor TKMapsCollection.Create(aKind: TKMMapKind; aSortMethod: TKMapsSortMethod = smByNameDesc; aDoSortWithFavourites: Boolean = False);
 begin
   Create([aKind], aSortMethod, aDoSortWithFavourites);
@@ -125,7 +110,18 @@ begin
   Clear;
 
   fCriticalSection.Free;
+
   inherited;
+end;
+
+
+function TKMapsCollection.Contains(const aNewName: UnicodeString): Boolean;
+begin
+  Result := False;
+
+  for var I := 0 to fCount - 1 do
+    if LowerCase(fMaps[I].Name) = LowerCase(aNewName) then
+      Exit(True);
 end;
 
 
