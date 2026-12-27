@@ -3,7 +3,7 @@ unit KM_Campaigns;
 interface
 uses
   Classes, Generics.Collections, Generics.Defaults, SyncObjs,
-  KM_ResTexts, KM_Pics, KM_Maps, KM_MapTypes,
+  KM_ResTexts, KM_Pics, KM_MapInfo, KM_MapTypes,
   KM_CampaignClasses,
   KM_CommonTypes, KM_CommonClasses, KM_Points;
 

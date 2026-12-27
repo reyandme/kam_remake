@@ -419,6 +419,8 @@
         <DCCReference Include="src\mission\KM_CampaignUtils.pas"/>
         <DCCReference Include="src\mission\KM_CampaignTypes.pas"/>
         <DCCReference Include="src\mission\KM_Maps.pas"/>
+        <DCCReference Include="src\mission\KM_MapsScanner.pas"/>
+        <DCCReference Include="src\mission\KM_MapInfo.pas"/>
         <DCCReference Include="src\mission\KM_MapTypes.pas"/>
         <DCCReference Include="src\mission\KM_MapUtils.pas"/>
         <DCCReference Include="src\mission\KM_MapUtilsExt.pas"/>

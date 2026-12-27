@@ -7,7 +7,7 @@ uses
   KromUtils,
   KM_Console,
   KM_CommonClasses, KM_CommonTypes, KM_NetGameInfo, KM_NetTypes, KM_Defaults, KM_Points,
-  KM_Saves, KM_GameOptions, KM_ResLocales, KM_NetFileTransfer, KM_Maps, KM_MapTypes, KM_NetRoom,
+  KM_Saves, KM_GameOptions, KM_ResLocales, KM_NetFileTransfer, KM_MapInfo, KM_MapTypes, KM_NetRoom,
   KM_NetDedicatedServer, KM_NetClient, KM_NetServerPoller,
   {$IFDEF DBG_SKIP_SECURE_AUTH}
     KM_NetAuthUnsecure

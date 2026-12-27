@@ -2,12 +2,13 @@ unit KM_MapUtilsExt;
 {$I KaM_Remake.inc}
 interface
 uses
-  KM_Defaults, KM_Maps, KM_MapTypes;
+  KM_Defaults, KM_MapInfo, KM_MapTypes;
+
 
   function TryOpenMapPDF(aMap: TKMMapInfo): Boolean;
-
   function GetGoalDescription(aPlayer1, aPlayer2: TKMHandID; aGoalType: TKMGoalType; aGoalCondition: TKMGoalCondition;
                               aColPlayer1, aColPlayer2, aColTxt, aColBld: Cardinal): string;
+
 
 implementation
 uses

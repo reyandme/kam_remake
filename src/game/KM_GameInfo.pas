@@ -2,7 +2,7 @@ unit KM_GameInfo;
 {$I KaM_Remake.inc}
 interface
 uses
-  KM_CommonClasses, KM_Maps, KM_MapTypes, KM_Defaults,
+  KM_CommonClasses, KM_MapInfo, KM_MapTypes, KM_Defaults,
   KM_HandTypes, KM_CommonTypes;
 
 

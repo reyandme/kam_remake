@@ -2,7 +2,7 @@ unit KM_MissionScript_Info;
 {$I KaM_Remake.inc}
 interface
 uses
-  KM_MissionScript, KM_Maps;
+  KM_MissionScript, KM_MapInfo;
 
 
 type

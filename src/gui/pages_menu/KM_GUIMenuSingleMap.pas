@@ -4,7 +4,7 @@ interface
 uses
   Math, SysUtils,
   KM_Defaults,
-  KM_Maps, KM_MapTypes, KM_GameTypes,
+  KM_Maps, KM_MapInfo, KM_MapTypes, KM_GameTypes,
   KM_Controls, KM_ControlsBase, KM_ControlsDrop, KM_ControlsList, KM_ControlsMemo, KM_ControlsMinimapView, KM_ControlsSwitch,
   KM_Pics, KM_InterfaceDefaults, KM_InterfaceTypes, KM_MinimapMission, KM_CommonTypes;
 

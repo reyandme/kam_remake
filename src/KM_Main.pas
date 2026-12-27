@@ -3,7 +3,7 @@ unit KM_Main;
 interface
 uses
   {$IFDEF MSWindows} Windows, {$ENDIF}
-  KM_Defaults, KM_FormMain, KM_FormLoading, KM_Maps,
+  KM_Defaults, KM_FormMain, KM_FormLoading, KM_MapsScanner,
   KM_MainSettings, KM_Resolutions, KM_Video,
   KM_WindowParams,
   KM_GameAppSettings

@@ -138,7 +138,8 @@ uses
   KM_Resource, KM_ResFonts, KM_ResTypes,
   KM_CommonUtils, KM_MapUtilsExt,
   KM_GameAppSettings,
-  KM_MapTypes;
+  KM_MapInfo, KM_MapTypes;
+
 
 const
   MAPSIZES_COUNT = 8;

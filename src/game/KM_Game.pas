@@ -9,7 +9,7 @@ uses
   KM_GameParams, KM_GameInputProcess,
   KM_GameSavePoints,
   KM_GameOptions, KM_GameTypes,
-  KM_MapEditor, KM_Campaigns, KM_Maps, KM_MapTypes, KM_CampaignClasses, KM_TerrainPainter,
+  KM_MapEditor, KM_Campaigns, KM_MapInfo, KM_MapTypes, KM_CampaignClasses, KM_TerrainPainter,
   KM_Render, KM_Scripting,
   KM_MediaTypes,
   KM_InterfaceGame, KM_InterfaceGamePlay, KM_InterfaceMapEditor,
@@ -17,6 +17,7 @@ uses
   KM_Hand,
   KM_Defaults, KM_Points, KM_CommonTypes, KM_CommonClasses, KM_CommonClassesExt,
   KM_GameUIDTracker;
+
 
 type
   // Class that manages single game session
