@@ -5,7 +5,7 @@ uses
   Windows, Classes, Controls, Forms, Math, StdCtrls, SysUtils, StrUtils, IOUtils, System.RegularExpressions,
   KM_Defaults, KM_CommonClasses, KM_CommonTypes, KM_Points, KromUtils,
   KM_GameApp, KM_Log, KM_HandsCollection, KM_MissionScript,
-  KM_Maps, KM_MissionScript_Info, KM_Terrain, KM_CommonUtils;
+  KM_MissionScript_Info, KM_Terrain, KM_CommonUtils;
 
 type
   TKMCommandInfo = record
@@ -85,6 +85,7 @@ uses
   Generics.Collections,
   JsonDataObjects,
   KM_FileIO,
+  KM_MapInfo, KM_Maps,
   KM_Resource, KM_ResTileset, KM_ResTilesetTypes, KM_GameAppSettings,
   KM_Campaigns, KM_Game, KM_GameSettings, KM_Hand, KM_MissionScript_Standard, KM_CampaignTypes, KM_MapTypes;
 
